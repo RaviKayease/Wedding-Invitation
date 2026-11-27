@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <!--
+    Seamless paper relief. Soft mottling plus fine grain, lit from the top-left.
+    Only shadows (warm brown) and highlights (white) are drawn, so the CSS paper colour shows through.
+  -->
+  <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="11" stitchTiles="stitch" result="mottle"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="4" stitchTiles="stitch" result="grain"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.07" numOctaves="2" seed="21" stitchTiles="stitch" result="fibres"/>
+    <feComposite in="mottle" in2="grain" operator="arithmetic" k2="0.6" k3="0.4" result="base"/>
+    <feComposite in="base" in2="fibres" operator="arithmetic" k2="0.93" k3="0.07" result="height"/>
+    <feDiffuseLighting in="height" surfaceScale="1.9" diffuseConstant="1" lighting-color="#ffffff" result="light">
+      <feDistantLight azimuth="225" elevation="58"/>
+    </feDiffuseLighting>
+    <feColorMatrix in="light" type="matrix" result="shadow"
+      values="0 0 0 0 0.37
+              0 0 0 0 0.27
+              0 0 0 0 0.19
+              -1.05 0 0 0 0.94"/>
+    <feColorMatrix in="light" type="matrix" result="highlight"
+      values="0 0 0 0 1
+              0 0 0 0 1
+              0 0 0 0 1
+              1.8 0 0 0 -1.56"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="highlight"/></feMerge>
+  </filter>
+  <rect width="480" height="480" filter="url(#paper)"/>
+</svg>

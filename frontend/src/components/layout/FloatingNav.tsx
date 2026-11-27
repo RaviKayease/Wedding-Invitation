@@ -1,20 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useState, type ComponentType, type SVGProps } from "react";
+import { useState } from "react";
 import { useIntro } from "@/components/shared/IntroProvider";
-import { HomeIcon, MapPinIcon, SparkleIcon } from "@/components/ui/Icons";
 import { wedding } from "@/data/wedding";
 import { EASE_SOFT } from "@/lib/motion";
-import type { SectionId } from "@/types/wedding";
 
-const ICONS: Partial<Record<SectionId, ComponentType<SVGProps<SVGSVGElement>>>> = {
-  home: HomeIcon,
-  events: SparkleIcon,
-  venue: MapPinIcon,
-};
-
-/** Quick links pinned to the bottom of the screen once the guest scrolls past the hero. */
+/** Quick links on a small paper strip, shown once the guest scrolls past the hero. */
 export function FloatingNav() {
   const { opened } = useIntro();
   const { scrollY } = useScroll();
@@ -35,22 +27,18 @@ export function FloatingNav() {
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.6, ease: EASE_SOFT }}
         >
-          <ul className="pointer-events-auto flex items-center gap-1 rounded-full border border-gold/35 bg-night/75 p-1.5 shadow-deep backdrop-blur-md">
-            {wedding.navigation.map((item) => {
-              const Icon = ICONS[item.id] ?? SparkleIcon;
-              return (
-                <li key={item.id}>
-                  <motion.a
-                    href={`#${item.id}`}
-                    whileTap={{ scale: 0.92 }}
-                    className="flex items-center gap-2 rounded-full px-4 py-2.5 font-caps text-[0.62rem] uppercase tracking-[0.2em] text-gold-light transition-colors hover:bg-gold/15 hover:text-ivory focus-visible:outline-2 focus-visible:outline-gold sm:px-5 sm:text-[0.7rem]"
-                  >
-                    <Icon className="size-4" />
-                    {item.label}
-                  </motion.a>
-                </li>
-              );
-            })}
+          <ul className="paper pointer-events-auto flex items-center gap-0.5 rounded-full border border-cocoa/10 p-1.5 shadow-lift [--paper:#f8f1e6]">
+            {wedding.navigation.map((item) => (
+              <li key={item.id}>
+                <motion.a
+                  href={`#${item.id}`}
+                  whileTap={{ scale: 0.92 }}
+                  className="block rounded-full px-3.5 py-2.5 font-caps text-[0.62rem] uppercase tracking-[0.16em] text-cocoa transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-cocoa sm:px-5 sm:text-[0.72rem]"
+                >
+                  {item.label}
+                </motion.a>
+              </li>
+            ))}
           </ul>
         </motion.nav>
       )}

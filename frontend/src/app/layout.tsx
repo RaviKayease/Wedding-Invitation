@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { wedding } from "@/data/wedding";
-import { capsFont, displayFont, serifFont } from "@/lib/fonts";
+import { bodyFont, capsFont, displayFont } from "@/lib/fonts";
 import "./globals.css";
 
 const { site } = wedding;
@@ -24,16 +24,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071d18",
+  themeColor: "#f5ecdf",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={site.language}
-      className={`${displayFont.variable} ${capsFont.variable} ${serifFont.variable} antialiased`}
+      className={`${displayFont.variable} ${bodyFont.variable} ${capsFont.variable} antialiased`}
     >
-      <body className="min-h-svh bg-night font-serif text-ivory">{children}</body>
+      <body className="paper min-h-svh font-body text-cocoa">{children}</body>
     </html>
   );
 }

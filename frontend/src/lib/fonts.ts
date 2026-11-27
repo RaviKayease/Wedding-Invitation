@@ -1,7 +1,7 @@
-import { Cinzel, Cormorant_Garamond, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, EB_Garamond, Marcellus } from "next/font/google";
 
-/** High-contrast serif for names and headings. */
-export const displayFont = Playfair_Display({
+/** Elegant serif for names and headings. Easy to read, not calligraphy. */
+export const displayFont = Cormorant_Garamond({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   subsets: ["latin"],
@@ -9,19 +9,19 @@ export const displayFont = Playfair_Display({
   display: "swap",
 });
 
-/** Engraved capitals for small labels. */
-export const capsFont = Cinzel({
-  weight: ["400", "500", "600"],
+/** Readable book serif for body text. */
+export const bodyFont = EB_Garamond({
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--nf-caps",
+  variable: "--nf-body",
   display: "swap",
 });
 
-/** Elegant serif for body text. */
-export const serifFont = Cormorant_Garamond({
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+/** Classic Roman capitals for small labels. */
+export const capsFont = Marcellus({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--nf-serif",
+  variable: "--nf-caps",
   display: "swap",
 });

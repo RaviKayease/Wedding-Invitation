@@ -69,18 +69,19 @@ All couple-specific content lives in [`src/data/wedding.ts`](src/data/wedding.ts
 - **Credits:** the photos and music are free Creative Commons files that require a credit. The `credits` list in the data file is shown in the footer. Update it whenever you swap a file.
 - **Colours:** the `@theme` block in [`src/app/globals.css`](src/app/globals.css).
 - **Fonts:** [`src/lib/fonts.ts`](src/lib/fonts.ts).
-- **Gold lattice pattern:** [`public/images/textures/jaali.svg`](public/images/textures/jaali.svg).
+- **Paper texture:** [`public/images/textures/paper.svg`](public/images/textures/paper.svg). Lower the numbers in its two `feColorMatrix` rows to make the texture lighter.
+- **Watercolour flowers:** `public/images/florals/`. They are referenced by name (`rose`, `jasmine`, `olive`) in the data file.
 - **Before sharing:** set `site.url` to the real address so WhatsApp link previews work.
 
 ### How the page works
 
-- **Opening** ([`Gate.tsx`](src/components/shared/Gate.tsx)): emerald palace gates with a gold rosette that draws itself. A tap starts the music, light pours through and the gates swing open. Timings are the constants at the top of the file.
-- **Hero** ([`HeroScene.tsx`](src/components/shared/HeroScene.tsx)): full-screen photo with a slow zoom, gold-foil names, floating gold dust ([`GoldDust.tsx`](src/components/shared/GoldDust.tsx)), and depth that follows the cursor or phone tilt.
-- **Invitation**: the message lights up word by word as you scroll.
-- **Countdown**: live flip digits.
-- **Events**: on large screens the section pins and the cards glide sideways; on phones and tablets they are a swipe deck. Tap a card to flip it for details and calendar buttons.
-- **Venue**: full-width photo that opens like a curtain, then the details and map.
-- **Everywhere**: smooth scrolling (Lenis), a gold progress line, gold sparkles on every tap ([`TapSparkles.tsx`](src/components/shared/TapSparkles.tsx)), and a music button. Animations respect the reduced-motion setting.
+- **Opening** ([`CardOpening.tsx`](src/components/shared/CardOpening.tsx)): a folded paper card with swaying watercolour branches. A tap starts the music and the two halves unfold. Timings are the constants at the top of the file.
+- **Hero** ([`HeroScene.tsx`](src/components/shared/HeroScene.tsx)): names, invitation line and date beside an arched photo window that rises into view.
+- **Our Story**: four moments that fade in one after another.
+- **Celebrations** ([`Celebrations.tsx`](src/components/shared/Celebrations.tsx)): arched windows with a watercolour wash and a swaying flower. Tap one to open its details and calendar buttons.
+- **Venue**: arched palace photo, notes, directions and a map.
+- **Thank You**: a photo fading into the paper, with a few drifting petals.
+- **Everywhere**: real-feeling paper texture, torn paper edges between sections ([`DeckleEdge.tsx`](src/components/ui/DeckleEdge.tsx)), branches swaying in a breeze ([`Botanical.tsx`](src/components/ui/Botanical.tsx)), smooth scrolling (Lenis) and a music button. Animations respect the reduced-motion setting.
 
 ### Asset sources
 
@@ -89,6 +90,11 @@ All couple-specific content lives in [`src/data/wedding.ts`](src/data/wedding.ts
 | `public/images/scenes/lake-sunset.webp` | [Udaipur, India, Sunset on Lake Pichola](https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Sunset_on_Lake_Pichola.jpg), Vyacheslav Argenberg | CC BY 4.0 |
 | `public/images/scenes/palace-dusk.webp` | [City Palace at dusk](https://commons.wikimedia.org/wiki/File:City_Palace_at_dusk_(51728934155).jpg), Kandukuru Nagarjun | CC BY 2.0 |
 | `public/audio/sitar-yaman.mp3` | [Sitar sample, Raga Yaman](https://commons.wikimedia.org/wiki/File:Sitar_sample_yaman.ogg), Tito Dutta | CC BY-SA 3.0 |
+| `public/images/florals/white-rose.webp` | [Rosa alba foliacea](https://commons.wikimedia.org/wiki/File:Rosa_alba_foliacea,_Les_Roses_III,_1824,_Redout%C3%A9.jpg), Pierre-Joseph Redouté | Public domain |
+| `public/images/florals/jasmine.webp` | [Jasmine](https://commons.wikimedia.org/wiki/File:Janet_Dick_-_Jasmine_-_8261.jpg), Janet Dick | Public domain |
+| `public/images/florals/olive.webp` | [Olea europaea](https://commons.wikimedia.org/wiki/File:Loddiges_456_Olea_europaea_drawn_by_W_Miller.jpg), W. Miller | Public domain |
+
+The flowers were cut out of their scanned backgrounds and the captions removed.
 
 The images were resized to WebP and the track was converted to MP3, with a fade-in and volume levelling.
 

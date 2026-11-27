@@ -8,15 +8,15 @@ import type { WeddingData } from "@/types/wedding";
  *  • Dates: "YYYY-MM-DDTHH:mm:ss+05:30" (24-hour time, India offset).
  *  • Images and music live in /public. Change the paths to swap them,
  *    and update `width` / `height` for new images.
- *  • To add or remove an event, add or delete one { ... } block.
- *  • If you replace a photo or the music, update `credits` too.
+ *  • To add or remove an event or story moment, add or delete one { ... } block.
+ *  • If you replace a photo, painting or the music, update `credits` too.
  */
 
 export const wedding: WeddingData = {
   site: {
     url: "https://example.com",
     title: "Meera & Aarav — Wedding Invitation",
-    description: "Meera and Aarav request the pleasure of your company at their wedding in Jaipur, 13 February 2027.",
+    description: "Meera and Aarav invite you to celebrate their wedding in Jaipur, 13 February 2027.",
     language: "en",
     locale: "en-IN",
     timeZone: "Asia/Kolkata",
@@ -25,7 +25,6 @@ export const wedding: WeddingData = {
   couple: {
     partnerOne: { firstName: "Meera", fullName: "Meera Kapoor" },
     partnerTwo: { firstName: "Aarav", fullName: "Aarav Malhotra" },
-    initials: "M & A",
     hashtag: "#MeeraWedsAarav",
   },
 
@@ -35,7 +34,7 @@ export const wedding: WeddingData = {
   images: {
     hero: {
       src: "/images/scenes/lake-sunset.webp",
-      alt: "Golden sunset over a palace lake, framed by ornate lakeside pavilions",
+      alt: "Sunset over a palace lake, framed by ornate lakeside pavilions",
       width: 2000,
       height: 1334,
     },
@@ -44,6 +43,11 @@ export const wedding: WeddingData = {
       alt: "A lakeside palace glowing at dusk",
       width: 2000,
       height: 1125,
+    },
+    florals: {
+      rose: { src: "/images/florals/white-rose.webp", alt: "", width: 1100, height: 1440 },
+      jasmine: { src: "/images/florals/jasmine.webp", alt: "", width: 808, height: 1052 },
+      olive: { src: "/images/florals/olive.webp", alt: "", width: 1100, height: 1544 },
     },
   },
 
@@ -55,39 +59,37 @@ export const wedding: WeddingData = {
   },
 
   opening: {
-    eyebrow: "You are cordially invited",
+    eyebrow: "Wedding Invitation",
+    title: "Meera & Aarav",
     tapLabel: "Tap to open",
     openLabel: "Open the invitation",
     skipLabel: "Skip",
   },
 
   hero: {
-    preface: "Together with their families",
-    request: "request the pleasure of your company",
+    preface: "Together with our families",
+    invite: "invite you to celebrate our wedding",
     scrollLabel: "Scroll",
   },
 
-  invitation: {
-    eyebrow: "The Invitation",
-    message:
-      "Two families, many traditions and one beautiful beginning. We would be honoured to have you with us as we celebrate our wedding with music, colour, food and a lifetime of love.",
-    closing: "Your presence will make our celebration complete.",
-  },
-
-  countdown: {
-    eyebrow: "Save the date",
-    title: "Counting down to forever",
-    units: { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" },
-    doneLabel: "Today is the day!",
+  story: {
+    eyebrow: "Our Story",
+    title: "Two hearts, one journey",
+    subtitle: "A few moments that brought us here.",
+    moments: [
+      { year: "2019", title: "How we met", text: "A rainy evening, a shared umbrella and a conversation that never really ended." },
+      { year: "2021", title: "First trip", text: "A road trip to the hills that taught us we make a very good team." },
+      { year: "2025", title: "The proposal", text: "A quiet sunset by the lake, and the easiest yes." },
+      { year: "2027", title: "Forever begins", text: "Surrounded by family and friends, we start our next chapter." },
+    ],
   },
 
   events: {
-    eyebrow: "The Celebrations",
-    title: "Wedding Festivities",
+    eyebrow: "Join us",
+    title: "Wedding Celebrations",
     subtitle: "Two days of music, colour and joy in the Pink City.",
-    scrollHint: "Keep scrolling",
-    tapHint: "Tap for details",
-    backLabel: "Back",
+    openHint: "Details",
+    closeLabel: "Close",
     dressCodeLabel: "Dress code",
     googleCalendarLabel: "Google Calendar",
     icsLabel: "Apple / Outlook",
@@ -106,7 +108,8 @@ export const wedding: WeddingData = {
         },
         dressCode: "Shades of yellow",
         description: "Turmeric, flowers and a long brunch with family and friends.",
-        accent: "#e3a13b",
+        wash: "#e9c983",
+        flower: "jasmine",
       },
       {
         id: "sangeet",
@@ -121,7 +124,8 @@ export const wedding: WeddingData = {
         },
         dressCode: "Indo-western glam",
         description: "An evening of performances, live music and dancing under the stars.",
-        accent: "#4f7fc9",
+        wash: "#aebbd0",
+        flower: "olive",
       },
       {
         id: "wedding",
@@ -136,7 +140,8 @@ export const wedding: WeddingData = {
         },
         dressCode: "Traditional festive wear",
         description: "The ceremony that brings our families together, followed by sunset high tea.",
-        accent: "#d4b06a",
+        wash: "#dcc59a",
+        flower: "rose",
       },
       {
         id: "reception",
@@ -151,14 +156,14 @@ export const wedding: WeddingData = {
         },
         dressCode: "Evening formal",
         description: "Dinner, toasts and dancing to close the celebrations in style.",
-        accent: "#2fa58a",
+        wash: "#b3c1a4",
+        flower: "jasmine",
       },
     ],
   },
 
   venue: {
-    eyebrow: "The Venue",
-    title: "Jharokha Palace",
+    eyebrow: "Our Venue",
     venue: {
       name: "Jharokha Palace",
       address: "Amer Fort Road, Jaipur, Rajasthan 302028",
@@ -174,12 +179,13 @@ export const wedding: WeddingData = {
   },
 
   closing: {
-    message: "We can't wait to celebrate with you",
+    title: "Thank You",
+    message: "We can't wait to celebrate with you!",
     signOff: "With love, Meera & Aarav",
     creditsLabel: "Credits",
   },
 
-  // Required by the free licences of the photos and music. Keep these while the files are used.
+  // Photos and music need a credit under their free licences. The paintings are public domain.
   credits: [
     {
       what: "Photo",
@@ -196,6 +202,27 @@ export const wedding: WeddingData = {
       url: "https://commons.wikimedia.org/wiki/File:City_Palace_at_dusk_(51728934155).jpg",
     },
     {
+      what: "Painting",
+      title: "Rosa alba foliacea (Les Roses, 1824)",
+      author: "Pierre-Joseph Redouté",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Rosa_alba_foliacea,_Les_Roses_III,_1824,_Redout%C3%A9.jpg",
+    },
+    {
+      what: "Painting",
+      title: "Jasmine",
+      author: "Janet Dick",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Janet_Dick_-_Jasmine_-_8261.jpg",
+    },
+    {
+      what: "Painting",
+      title: "Olea europaea (Loddiges Botanical Cabinet 456)",
+      author: "W. Miller",
+      license: "Public domain",
+      url: "https://commons.wikimedia.org/wiki/File:Loddiges_456_Olea_europaea_drawn_by_W_Miller.jpg",
+    },
+    {
       what: "Music",
       title: "Sitar sample, Raga Yaman",
       author: "Tito Dutta",
@@ -206,7 +233,8 @@ export const wedding: WeddingData = {
 
   navigation: [
     { id: "home", label: "Home" },
-    { id: "events", label: "Events" },
+    { id: "story", label: "Story" },
+    { id: "events", label: "Celebrations" },
     { id: "venue", label: "Venue" },
   ],
 };

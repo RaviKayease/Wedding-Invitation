@@ -3,7 +3,7 @@
 import { motion, useScroll, useSpring } from "motion/react";
 import { useIntro } from "@/components/shared/IntroProvider";
 
-/** Thin gold line along the top that fills as the guest scrolls. */
+/** Thin line along the top that fills as the guest scrolls. */
 export function ScrollProgress() {
   const { opened } = useIntro();
   const { scrollYProgress } = useScroll();
@@ -12,9 +12,9 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[75] h-[2px] origin-left bg-linear-to-r from-gold-dark via-gold-light to-gold"
+      className="fixed inset-x-0 top-0 z-[75] h-[2px] origin-left bg-linear-to-r from-sage via-gold to-sage-deep"
       style={{ scaleX }}
-      animate={{ opacity: opened ? 1 : 0 }}
+      animate={{ opacity: opened ? 0.8 : 0 }}
     />
   );
 }
