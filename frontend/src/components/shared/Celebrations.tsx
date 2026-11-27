@@ -83,7 +83,7 @@ function ArchWindow({ item, index, active, onToggle, hint }: { item: Celebration
               background: `radial-gradient(110% 80% at 50% 100%, ${item.wash}d9, ${item.wash}66 55%, transparent 85%), radial-gradient(70% 50% at 30% 20%, ${item.wash}40, transparent 70%)`,
             }}
           />
-          <span className="paper absolute inset-0 opacity-90 mix-blend-multiply [--paper:transparent]" />
+          <span className="paper absolute inset-0 opacity-80 [--paper:transparent]" />
           <Botanical
             name={item.flower}
             rotate={index % 2 ? -6 : 6}

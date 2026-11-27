@@ -69,7 +69,7 @@ All couple-specific content lives in [`src/data/wedding.ts`](src/data/wedding.ts
 - **Credits:** the photos and music are free Creative Commons files that require a credit. The `credits` list in the data file is shown in the footer. Update it whenever you swap a file.
 - **Colours:** the `@theme` block in [`src/app/globals.css`](src/app/globals.css).
 - **Fonts:** [`src/lib/fonts.ts`](src/lib/fonts.ts).
-- **Paper texture:** [`public/images/textures/paper.svg`](public/images/textures/paper.svg). Lower the numbers in its two `feColorMatrix` rows to make the texture lighter.
+- **Paper texture:** [`public/images/textures/paper.webp`](public/images/textures/paper.webp), a seamless 480px tile (shadows and highlights only, so any paper colour shows through). It is the original SVG paper filter rendered once to an image on purpose: drawing the SVG filter live made scrolling lag.
 - **Watercolour flowers:** `public/images/florals/`. They are referenced by name (`rose`, `jasmine`, `olive`) in the data file.
 - **Before sharing:** set `site.url` to the real address so WhatsApp link previews work.
 

@@ -60,7 +60,7 @@ export function Botanical({
     <motion.div
       ref={ref}
       aria-hidden="true"
-      className={cx("pointer-events-none select-none", className)}
+      className={cx("pointer-events-none select-none will-change-transform", className)}
       style={{ y }}
       initial={{ opacity: 0, scale: 0.94 }}
       whileInView={{ opacity: 1, scale: 1 }}

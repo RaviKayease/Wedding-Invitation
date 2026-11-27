@@ -30,7 +30,7 @@ export function DeckleEdge({ color, seed = 1 }: DeckleEdgeProps) {
       <defs>
         <pattern id={`${id}-paper`} patternUnits="userSpaceOnUse" width="480" height="480">
           <rect width="480" height="480" fill={color} />
-          <image href="/images/textures/paper.svg" width="480" height="480" />
+          <image href="/images/textures/paper.webp" width="480" height="480" />
         </pattern>
       </defs>
       <path d={tornPath(seed)} fill={`url(#${id}-paper)`} />

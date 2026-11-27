@@ -37,7 +37,7 @@ export function ArchPhoto({ image, className, sizes = "(min-width: 1024px) 40vw,
       {...(controlled ? { animate: show ? "show" : "hidden" } : { whileInView: "show", viewport: { once: true, amount: 0.25 } })}
     >
       <motion.div className="relative size-full overflow-hidden rounded-t-full" variants={reveal}>
-        <motion.div className="absolute -inset-[8%]" style={{ y, scale }}>
+        <motion.div className="absolute -inset-[8%] will-change-transform" style={{ y, scale }}>
           <Image
             src={image.src}
             alt={image.alt}
