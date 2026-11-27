@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <!-- Repeating jaali (lattice) tile in thin gold lines -->
+  <g fill="none" stroke="#c9a45c" stroke-width="0.8">
+    <path d="M28 0 L56 28 L28 56 L0 28 Z"/>
+    <path d="M28 14 L42 28 L28 42 L14 28 Z" stroke-opacity="0.6"/>
+    <circle cx="28" cy="28" r="5" stroke-opacity="0.8"/>
+    <path d="M0 0 Q14 14 0 28 M56 0 Q42 14 56 28 M0 56 Q14 42 0 28 M56 56 Q42 42 56 28" stroke-opacity="0.45"/>
+  </g>
+  <g fill="#c9a45c">
+    <circle cx="0" cy="0" r="1.5"/><circle cx="56" cy="0" r="1.5"/><circle cx="0" cy="56" r="1.5"/><circle cx="56" cy="56" r="1.5"/>
+    <circle cx="28" cy="28" r="1.4"/>
+  </g>
+</svg>
