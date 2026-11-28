@@ -32,6 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={site.language}
       className={`${displayFont.variable} ${bodyFont.variable} ${capsFont.variable} antialiased`}
+      // Browser extensions (e.g. Scribe, ColorZilla) add their own attributes to <html> before React loads.
+      // This only ignores attribute differences on this one tag, not anything inside the page.
+      suppressHydrationWarning
     >
       <body className="paper min-h-svh font-body text-cocoa">{children}</body>
     </html>
