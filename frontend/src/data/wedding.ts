@@ -33,12 +33,6 @@ export const wedding: WeddingData = {
   location: "Jaipur, Rajasthan",
 
   images: {
-    hero: {
-      src: "/images/scenes/lake-sunset.webp",
-      alt: "Sunset over a palace lake, framed by ornate lakeside pavilions",
-      width: 2000,
-      height: 1334,
-    },
     florals: {
       rose: {
         src: "/images/florals/white-rose.webp",
@@ -199,21 +193,14 @@ export const wedding: WeddingData = {
   },
 
   closing: {
+    eyebrow: "With love & gratitude",
     title: "Thank You",
-    message: "We can't wait to celebrate with you!",
-    signOff: "With love, Meera & Aarav",
+    message: "For being part of our beautiful beginning.",
     creditsLabel: "Credits",
   },
 
-  // Photos and music need a credit under their free licences. The paintings are public domain.
+  // The music needs a credit under its free licence. The paintings are public domain.
   credits: [
-    {
-      what: "Photo",
-      title: "Udaipur, India, Sunset on Lake Pichola",
-      author: "Vyacheslav Argenberg",
-      license: "CC BY 4.0",
-      url: "https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Sunset_on_Lake_Pichola.jpg",
-    },
     {
       what: "Painting",
       title: "Rosa alba foliacea (Les Roses, 1824)",

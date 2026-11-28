@@ -1,6 +1,6 @@
 /** An image stored in the /public folder. */
 export interface ImageAsset {
-  /** Path from /public, for example "/images/scenes/lake-sunset.webp". */
+  /** Path from /public, for example "/images/florals/jasmine.webp". */
   src: string;
   /** Description for screen readers. Use "" for decorative images. */
   alt: string;
@@ -81,8 +81,6 @@ export interface WeddingData {
   /** City shown under the date. */
   location: string;
   images: {
-    /** Scenic photo behind the thank-you section. */
-    hero: ImageAsset;
     florals: Record<FloralName, ImageAsset>;
   };
   music: {
@@ -126,9 +124,10 @@ export interface WeddingData {
     hostingLabel: string;
   };
   closing: {
+    /** Small line above the title on the thank-you card. */
+    eyebrow: string;
     title: string;
     message: string;
-    signOff: string;
     creditsLabel: string;
   };
   credits: Credit[];
