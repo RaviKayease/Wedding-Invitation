@@ -14,15 +14,17 @@ interface ArchPhotoProps {
   preload?: boolean;
   /** When given, the reveal follows this flag instead of scrolling into view. */
   show?: boolean;
+  /** Seconds to wait before the photo rises in. */
+  delay?: number;
 }
 
-const reveal: Variants = {
+const reveal = (delay: number): Variants => ({
   hidden: { clipPath: "inset(100% 0% 0% 0%)" },
-  show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.8, ease: EASE_SOFT, delay: 0.2 } },
-};
+  show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.8, ease: EASE_SOFT, delay } },
+});
 
 /** Photo in an arched paper window. It rises into view from the bottom and drifts slowly with scroll. */
-export function ArchPhoto({ image, className, sizes = "(min-width: 1024px) 40vw, 90vw", preload = false, show }: ArchPhotoProps) {
+export function ArchPhoto({ image, className, sizes = "(min-width: 1024px) 40vw, 90vw", preload = false, show, delay = 0.2 }: ArchPhotoProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
@@ -36,7 +38,7 @@ export function ArchPhoto({ image, className, sizes = "(min-width: 1024px) 40vw,
       initial="hidden"
       {...(controlled ? { animate: show ? "show" : "hidden" } : { whileInView: "show", viewport: { once: true, amount: 0.25 } })}
     >
-      <motion.div className="relative size-full overflow-hidden rounded-t-full" variants={reveal}>
+      <motion.div className="relative size-full overflow-hidden rounded-t-full" variants={reveal(delay)}>
         <motion.div className="absolute -inset-[8%] will-change-transform" style={{ y, scale }}>
           <Image
             src={image.src}

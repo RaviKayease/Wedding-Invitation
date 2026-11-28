@@ -7,11 +7,12 @@ import { Botanical } from "@/components/ui/Botanical";
 import { wedding } from "@/data/wedding";
 import { EASE_SOFT } from "@/lib/motion";
 import type { DateParts } from "@/utils/date";
+import { HeroCurtain } from "./HeroCurtain";
 import { useIntro } from "./IntroProvider";
 
 const content: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.18, delayChildren: 0.4 } },
+  show: { transition: { staggerChildren: 0.18, delayChildren: 2.6 } },
 };
 
 const rise: Variants = {
@@ -39,13 +40,13 @@ export function HeroScene({ date }: { date: DateParts }) {
       <Botanical name="jasmine" rotate={-160} pivot="50% 100%" duration={6.5} delay={1.5} parallax={60} className="absolute -top-16 right-[38%] z-10 w-40 max-lg:hidden" />
       <Botanical name="olive" rotate={-28} flip pivot="50% 100%" duration={9} delay={3} parallax={-50} className="absolute -bottom-24 -right-24 z-10 w-[min(55vw,420px)]" />
 
-      <div className="relative mx-auto grid min-h-svh max-w-[1400px] items-center gap-12 px-6 pb-20 pt-32 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-16 lg:pb-12 lg:pt-16">
+      <div className="relative mx-auto grid min-h-svh max-w-[1400px] items-center gap-12 px-[max(1.75rem,12.5vw)] pb-20 pt-[clamp(110px,17vh,180px)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:pb-12">
         <motion.div style={{ y: textY }} className="relative z-20 text-center">
           <motion.div initial="hidden" animate={state} variants={content}>
             <motion.p variants={rise} className="font-caps text-xs uppercase tracking-[0.35em] text-umber md:text-sm">
               {hero.preface}
             </motion.p>
-            <motion.h1 variants={rise} className="mt-6 font-display text-[clamp(3.6rem,8.5vw,8rem)] font-medium italic leading-[0.95] text-cocoa">
+            <motion.h1 variants={rise} className="mt-6 font-display text-[clamp(3.2rem,6vw,7rem)] font-medium italic leading-[0.95] text-cocoa">
               {couple.partnerOne.firstName}
               <span className="mx-[0.18em] inline-block text-[0.6em] not-italic text-gold">&amp;</span>
               <span className="max-sm:block">{couple.partnerTwo.firstName}</span>
@@ -73,6 +74,7 @@ export function HeroScene({ date }: { date: DateParts }) {
         <ArchPhoto
           image={images.hero}
           show={opened}
+          delay={2.4}
           sizes="(min-width: 1024px) 38vw, 85vw"
           className="relative z-0 mx-auto h-[62svh] w-[min(84vw,440px)] lg:h-[78svh] lg:w-[min(36vw,540px)]"
         />
@@ -94,6 +96,7 @@ export function HeroScene({ date }: { date: DateParts }) {
           />
         </span>
       </motion.a>
+      <HeroCurtain />
     </section>
   );
 }

@@ -75,7 +75,7 @@ All couple-specific content lives in [`src/data/wedding.ts`](src/data/wedding.ts
 
 ### How the page works
 
-- **Opening** ([`CardOpening.tsx`](src/components/shared/CardOpening.tsx)): sage-green paper doors with embossed leaves and a scalloped "Tap to open" badge. A tap starts the music, the doors slide apart, and a cream curtain with a pearl trim draws aside and gathers under a swagged valance. Timings are the constants at the top of the file; the textures are pre-rendered images in `public/images/opening/`.
+- **Opening** ([`CardOpening.tsx`](src/components/shared/CardOpening.tsx)): sage-green paper doors with embossed leaves and a scalloped "Tap to open" badge. A tap starts the music, the badge splits and the doors open like a book. The cream curtain in the hero ([`HeroCurtain.tsx`](src/components/shared/HeroCurtain.tsx)) is then pulled aside from the centre by its pearl edge, gathers into folds held by pearl tie-backs, and the valance drops in with a small bounce. The curtain stays, framing the hero. Timings are the constants at the top of the file; the textures are pre-rendered images in `public/images/opening/`.
 - **Hero** ([`HeroScene.tsx`](src/components/shared/HeroScene.tsx)): names, invitation line and date beside an arched photo window that rises into view.
 - **Our Story**: four moments that fade in one after another.
 - **Celebrations** ([`Celebrations.tsx`](src/components/shared/Celebrations.tsx)): arched windows with a watercolour wash and a swaying flower. Tap one to open its details and calendar buttons.
