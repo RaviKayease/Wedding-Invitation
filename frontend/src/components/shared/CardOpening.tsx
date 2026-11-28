@@ -13,8 +13,7 @@ import { useIntro } from "./IntroProvider";
 
 const ASSETS = [
   "/images/textures/paper.webp",
-  "/images/opening/scatter-left.webp",
-  "/images/opening/scatter-right.webp",
+  "/images/opening/emboss-pattern.webp",
   "/images/opening/badge.webp",
   "/images/opening/curtain.webp",
   "/images/opening/valance.webp",
@@ -43,13 +42,13 @@ const EDGE = "clamp(7px, 0.9vw, 12px)";
 
 type Phase = "idle" | "opening" | "done";
 
-/** Sage card face: a few pressed leaves scattered at random over paper grain (each door has its own layout). */
+/** Sage card face: pressed olive sprays in a staggered (half-drop) pattern that runs across both doors. */
 const cardFace = (left: boolean): CSSProperties => ({
   backgroundColor: SAGE,
-  backgroundImage: `url(/images/opening/scatter-${left ? "left" : "right"}.webp), url(/images/textures/paper.webp)`,
-  backgroundSize: "cover, 480px 480px",
-  backgroundPosition: "center, 0 0",
-  backgroundRepeat: "no-repeat, repeat",
+  backgroundImage: "url(/images/opening/emboss-pattern.webp), url(/images/textures/paper.webp)",
+  backgroundSize: "clamp(340px, 36vw, 520px) auto, 480px 480px",
+  backgroundPosition: left ? "0 0, 0 0" : "-50vw 0, 0 0",
+  backgroundRepeat: "repeat, repeat",
   boxShadow: "inset 0 2px 0 rgb(255 255 255 / 0.22), inset 0 -3px 6px rgb(30 38 24 / 0.25)",
 });
 
