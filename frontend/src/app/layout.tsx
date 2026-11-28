@@ -36,7 +36,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // This only ignores attribute differences on this one tag, not anything inside the page.
       suppressHydrationWarning
     >
-      <body className="paper min-h-svh font-body text-cocoa">{children}</body>
+      {/* Same for <body>: extensions like ColorZilla add attributes here too */}
+      <body className="paper min-h-svh font-body text-cocoa" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

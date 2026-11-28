@@ -71,7 +71,7 @@ function Unit({
           className="mx-auto mt-4 block h-[9px] w-3/5"
           style={PEARLS}
         />
-        <span className="mt-3 block font-caps text-[0.62rem] uppercase tracking-[0.28em] text-umber md:text-xs">
+        <span className="mt-3 block font-caps text-[0.5rem] uppercase tracking-[0.12em] text-umber sm:text-[0.62rem] sm:tracking-[0.22em] md:text-xs md:tracking-[0.28em]">
           {label}
         </span>
       </StationeryCard>

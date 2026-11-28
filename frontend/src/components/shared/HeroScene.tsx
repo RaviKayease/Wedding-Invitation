@@ -62,8 +62,11 @@ export function HeroScene({ date }: { date: DateParts }) {
               variants={rise}
               className="mt-6 font-display text-[clamp(3.2rem,6vw,7rem)] font-medium italic leading-[0.95] text-cocoa"
             >
-              {couple.partnerOne.firstName}
-              <span className="mx-[0.18em] inline-block text-[0.6em] not-italic text-gold">
+              {/* On phones: bride, then "&", then groom, each on its own line */}
+              <span className="max-sm:block">
+                {couple.partnerOne.firstName}
+              </span>
+              <span className="mx-[0.18em] inline-block text-[0.6em] not-italic text-gold max-sm:my-2 max-sm:block">
                 &amp;
               </span>
               <span className="max-sm:block">

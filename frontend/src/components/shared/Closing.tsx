@@ -41,7 +41,8 @@ function Ribbon() {
     <svg
       viewBox="0 0 400 730"
       aria-hidden="true"
-      className="absolute -right-6 top-[12%] w-[min(26vw,300px)] drop-shadow-[0_10px_12px_rgb(75_58_46/0.18)] max-md:hidden"
+      // phones: curls up from the lower right behind the card; wide screens: down the right side
+      className="absolute -right-8 bottom-[1%] w-[30vw] drop-shadow-[0_10px_12px_rgb(75_58_46/0.18)] md:-right-6 md:bottom-auto md:top-[12%] md:w-[min(26vw,300px)]"
     >
       <defs>
         <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
@@ -138,7 +139,7 @@ export function Closing() {
           {/* envelope tucked behind the card, sealed with wax */}
           <motion.div
             aria-hidden="true"
-            className="absolute left-[2%] top-[6%] aspect-[4/3] w-[min(40vw,440px)] max-md:hidden"
+            className="absolute -left-[10%] top-[4%] aspect-[4/3] w-[66vw] md:left-[2%] md:top-[6%] md:w-[min(40vw,440px)]"
             initial={{ opacity: 0, x: -60, rotate: -14 }}
             whileInView={{ opacity: 1, x: 0, rotate: -9 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -176,7 +177,7 @@ export function Closing() {
             pivot="50% 100%"
             duration={8}
             parallax={30}
-            className="absolute -left-4 top-[-6%] z-10 w-[min(30vw,230px)]"
+            className="absolute -left-[8%] -top-[1%] z-10 w-[30vw] md:-left-4 md:top-[-6%] md:w-[min(30vw,230px)]"
           />
           <Botanical
             name="rose"
@@ -185,17 +186,17 @@ export function Closing() {
             duration={9}
             delay={1.5}
             parallax={40}
-            className="absolute -bottom-10 left-[1%] z-20 w-[min(36vw,300px)]"
+            className="absolute -bottom-6 -left-[6%] z-20 w-[42vw] md:-bottom-10 md:left-[1%] md:w-[min(36vw,300px)]"
           />
 
           {/* two loose seals and a satin ribbon on the right */}
           <Seal
-            className="right-[9%] top-[2%] z-10 w-[min(11vw,92px)]"
+            className="right-[6%] top-[5%] z-10 w-[15vw] md:right-[9%] md:top-[2%] md:w-[min(11vw,92px)]"
             rotate={8}
             delay={1.1}
           />
           <Seal
-            className="right-[3%] top-[13%] z-10 w-[min(10vw,84px)] max-md:hidden"
+            className="right-[20%] top-[12%] z-10 w-[12vw] md:right-[3%] md:top-[13%] md:w-[min(10vw,84px)]"
             rotate={-14}
             delay={1.3}
           />
@@ -203,7 +204,7 @@ export function Closing() {
 
           {/* the card */}
           <motion.div
-            className="paper relative z-10 mx-auto w-full max-w-[600px] rounded-[4px] px-8 py-[clamp(2rem,7vh,4rem)] text-center shadow-[0_2px_2px_rgb(75_58_46/0.06),0_40px_70px_-30px_rgb(75_58_46/0.5)] [--paper:#f8efe0] md:px-14"
+            className="paper relative z-10 mx-auto w-[80vw] max-w-[600px] md:w-full rounded-[4px] px-8 py-[clamp(2rem,7vh,4rem)] text-center shadow-[0_2px_2px_rgb(75_58_46/0.06),0_40px_70px_-30px_rgb(75_58_46/0.5)] [--paper:#f8efe0] md:px-14"
             initial={{ opacity: 0, y: 70, rotate: -2.5 }}
             whileInView={{ opacity: 1, y: 0, rotate: 0 }}
             viewport={{ once: true, amount: 0.35 }}

@@ -49,16 +49,20 @@ export function Ceremony({
     <section
       id={item.id}
       aria-labelledby={`${item.id}-title`}
-      className="paper relative overflow-hidden px-6 py-24 md:px-12 md:py-32"
+      // extra room at the bottom on phones so the flower sits fully inside the section
+      className="paper relative overflow-hidden px-6 pb-48 pt-24 md:px-12 md:py-32"
       style={{ "--paper": PAPER } as CSSProperties}
     >
       <DeckleEdge color={PAPER} seed={index + 6} />
-      {/* soft wash of the ceremony's colour behind the name */}
+      {/* soft wash of the ceremony's colour behind the name: above the card on phones, beside it on wide screens */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className={cx(
+          "pointer-events-none absolute inset-0 [--wash-size:95%_30%] [--wash-x:50%] [--wash-y:17%] lg:[--wash-size:55%_75%] lg:[--wash-y:45%]",
+          flip ? "lg:[--wash-x:78%]" : "lg:[--wash-x:22%]",
+        )}
         style={{
-          background: `radial-gradient(55% 75% at ${flip ? "78%" : "22%"} 45%, ${tint}, transparent 72%)`,
+          background: `radial-gradient(var(--wash-size) at var(--wash-x) var(--wash-y), ${tint}, transparent 72%)`,
         }}
       />
       <Botanical
@@ -68,10 +72,10 @@ export function Ceremony({
         pivot="50% 100%"
         duration={7 + index}
         delay={index * 0.7}
-        parallax={70}
+        parallax={40}
         className={cx(
-          "absolute -bottom-16 w-[min(46vw,300px)] md:w-[min(26vw,340px)]",
-          flip ? "left-[4vw]" : "right-[4vw]",
+          "absolute bottom-4 w-[34vw] md:-bottom-16 md:w-[min(26vw,340px)]",
+          flip ? "left-[5vw]" : "right-[5vw]",
         )}
       />
 
