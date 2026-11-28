@@ -1,0 +1,97 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { EASE_SOFT } from "@/lib/motion";
+
+interface CountdownClockProps {
+  /** ISO date and time the countdown runs to. */
+  target: string;
+  units: { days: string; hours: string; minutes: string; seconds: string };
+  /** Shown instead of the numbers once the moment has passed. */
+  doneLabel: string;
+}
+
+/** A single thread of pearls, the same pearls as the curtains. */
+const PEARLS: CSSProperties = {
+  backgroundImage: "url(/images/opening/pearl.webp)",
+  backgroundSize: "9px 9px",
+  backgroundRepeat: "repeat-x",
+  backgroundPosition: "center",
+};
+
+function split(ms: number) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+  };
+}
+
+/** Embossed cream card whose number rolls softly when it changes. */
+function Unit({ value, label }: { value: number | null; label: string }) {
+  const text = value === null ? "--" : String(value).padStart(2, "0");
+  return (
+    <div className="paper flex w-[clamp(68px,19vw,170px)] flex-col items-center rounded-[1.4rem] px-2 pb-5 pt-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.75),inset_0_-3px_6px_rgb(75_58_46/0.07),0_18px_36px_-22px_rgb(75_58_46/0.5)] [--paper:#f8f1e6] md:pb-7 md:pt-8">
+      <div className="relative h-[1.05em] overflow-hidden font-display text-[clamp(2.2rem,6.2vw,5.2rem)] font-medium leading-none tabular-nums text-cocoa">
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.span
+            key={text}
+            className="block"
+            initial={{ y: "-90%", opacity: 0 }}
+            animate={{ y: "0%", opacity: 1 }}
+            exit={{ y: "90%", opacity: 0 }}
+            transition={{ duration: 0.55, ease: EASE_SOFT }}
+          >
+            {text}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+      <span aria-hidden="true" className="mt-4 h-[9px] w-3/5" style={PEARLS} />
+      <span className="mt-3 font-caps text-[0.62rem] uppercase tracking-[0.28em] text-umber md:text-xs">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+/** Live days / hours / minutes / seconds to the wedding. Shows dashes until the page is running in the browser. */
+export function CountdownClock({
+  target,
+  units,
+  doneLabel,
+}: CountdownClockProps) {
+  const [now, setNow] = useState<number | null>(null);
+  const goal = new Date(target).getTime();
+
+  useEffect(() => {
+    const tick = () => setNow(Date.now());
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  if (now !== null && now >= goal) {
+    return (
+      <p className="text-center font-display text-[clamp(3rem,8vw,6rem)] italic text-cocoa">
+        {doneLabel}
+      </p>
+    );
+  }
+
+  const left = now === null ? null : split(goal - now);
+  return (
+    <div
+      className="flex justify-center gap-[clamp(0.6rem,2.4vw,2rem)]"
+      role="timer"
+      aria-live="off"
+    >
+      <Unit value={left?.days ?? null} label={units.days} />
+      <Unit value={left?.hours ?? null} label={units.hours} />
+      <Unit value={left?.minutes ?? null} label={units.minutes} />
+      <Unit value={left?.seconds ?? null} label={units.seconds} />
+    </div>
+  );
+}

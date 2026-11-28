@@ -90,3 +90,28 @@ export const DownloadIcon = (p: IconProps) => (
     <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
   </Base>
 );
+
+export const PlaneIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M10.5 13.5 3 11l1.5-1.5 7.5 1L16.5 6a2.1 2.1 0 0 1 3 3L15 13.5l1 7.5-1.5 1.5-2.5-7.5" />
+    <path d="M7 17.5 5.5 19l-2-.5L4 17l1.5-1.5" />
+  </Base>
+);
+
+export const CarIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M5 16v-4.5L7 6.5h10l2 5V16" />
+    <path d="M3.5 16h17v2.5h-17zM5 11.5h14" />
+    <circle cx="7.5" cy="18.5" r="1.5" />
+    <circle cx="16.5" cy="18.5" r="1.5" />
+  </Base>
+);
+
+export const ShuttleIcon = (p: IconProps) => (
+  <Base {...p}>
+    <rect x="4" y="4" width="16" height="13" rx="2.5" />
+    <path d="M4 11h16M8 4v7M16 4v7" />
+    <circle cx="8" cy="19.5" r="1.5" />
+    <circle cx="16" cy="19.5" r="1.5" />
+  </Base>
+);

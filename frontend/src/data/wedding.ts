@@ -16,7 +16,8 @@ export const wedding: WeddingData = {
   site: {
     url: "https://example.com",
     title: "Meera & Aarav — Wedding Invitation",
-    description: "Meera and Aarav invite you to celebrate their wedding in Jaipur, 13 February 2027.",
+    description:
+      "Meera and Aarav invite you to celebrate their wedding in Jaipur, 13 February 2027.",
     language: "en",
     locale: "en-IN",
     timeZone: "Asia/Kolkata",
@@ -38,16 +39,25 @@ export const wedding: WeddingData = {
       width: 2000,
       height: 1334,
     },
-    venue: {
-      src: "/images/scenes/palace-dusk.webp",
-      alt: "A lakeside palace glowing at dusk",
-      width: 2000,
-      height: 1125,
-    },
     florals: {
-      rose: { src: "/images/florals/white-rose.webp", alt: "", width: 1100, height: 1440 },
-      jasmine: { src: "/images/florals/jasmine.webp", alt: "", width: 808, height: 1052 },
-      olive: { src: "/images/florals/olive.webp", alt: "", width: 1100, height: 1544 },
+      rose: {
+        src: "/images/florals/white-rose.webp",
+        alt: "",
+        width: 1100,
+        height: 1440,
+      },
+      jasmine: {
+        src: "/images/florals/jasmine.webp",
+        alt: "",
+        width: 808,
+        height: 1052,
+      },
+      olive: {
+        src: "/images/florals/olive.webp",
+        alt: "",
+        width: 1100,
+        height: 1544,
+      },
     },
   },
 
@@ -70,29 +80,43 @@ export const wedding: WeddingData = {
     scrollLabel: "Scroll",
   },
 
-  story: {
-    eyebrow: "Our Story",
-    title: "Two hearts, one journey",
-    subtitle: "A few moments that brought us here.",
-    moments: [
-      { year: "2019", title: "How we met", text: "A rainy evening, a shared umbrella and a conversation that never really ended." },
-      { year: "2021", title: "First trip", text: "A road trip to the hills that taught us we make a very good team." },
-      { year: "2025", title: "The proposal", text: "A quiet sunset by the lake, and the easiest yes." },
-      { year: "2027", title: "Forever begins", text: "Surrounded by family and friends, we start our next chapter." },
-    ],
+  countdown: {
+    eyebrow: "Save the date",
+    title: "Counting down to forever",
+    units: {
+      days: "Days",
+      hours: "Hours",
+      minutes: "Minutes",
+      seconds: "Seconds",
+    },
+    doneLabel: "Just married",
   },
 
   events: {
     eyebrow: "Join us",
     title: "Wedding Celebrations",
-    subtitle: "Two days of music, colour and joy in the Pink City.",
-    openHint: "Details",
-    closeLabel: "Close",
-    dressCodeLabel: "Dress code",
+    subtitle: "Three days of music, colour and joy in the Pink City.",
+    calendarLabel: "Add to calendar",
     googleCalendarLabel: "Google Calendar",
     icsLabel: "Apple / Outlook",
     directionsLabel: "Directions",
     items: [
+      {
+        id: "mehndi",
+        name: "Mehndi",
+        tagline: "Henna & folk songs",
+        start: "2027-02-11T16:00:00+05:30",
+        end: "2027-02-11T20:00:00+05:30",
+        venue: {
+          name: "The Garden Terrace, Samode Haveli",
+          address: "Gangapole, Jaipur, Rajasthan 302002",
+          mapQuery: "Samode Haveli, Jaipur",
+        },
+        description:
+          "Intricate henna, folk songs and fresh flowers through a golden afternoon in the garden.",
+        wash: "#b9c5a2",
+        flower: "olive",
+      },
       {
         id: "haldi",
         name: "Haldi",
@@ -104,8 +128,8 @@ export const wedding: WeddingData = {
           address: "Bhawani Singh Road, Jaipur, Rajasthan 302005",
           mapQuery: "Rambagh, Jaipur",
         },
-        dressCode: "Shades of yellow",
-        description: "Turmeric, flowers and a long brunch with family and friends.",
+        description:
+          "Turmeric, flowers and a long brunch with family and friends.",
         wash: "#e9c983",
         flower: "jasmine",
       },
@@ -120,8 +144,8 @@ export const wedding: WeddingData = {
           address: "Amer Road, Jaipur, Rajasthan 302002",
           mapQuery: "Amer Road, Jaipur",
         },
-        dressCode: "Indo-western glam",
-        description: "An evening of performances, live music and dancing under the stars.",
+        description:
+          "An evening of performances, live music and dancing under the stars.",
         wash: "#aebbd0",
         flower: "olive",
       },
@@ -136,8 +160,8 @@ export const wedding: WeddingData = {
           address: "Amer Fort Road, Jaipur, Rajasthan 302028",
           mapQuery: "Amer Fort Road, Jaipur",
         },
-        dressCode: "Traditional festive wear",
-        description: "The ceremony that brings our families together, followed by sunset high tea.",
+        description:
+          "The ceremony that brings our families together, followed by sunset high tea.",
         wash: "#dcc59a",
         flower: "rose",
       },
@@ -152,9 +176,9 @@ export const wedding: WeddingData = {
           address: "Amer Fort Road, Jaipur, Rajasthan 302028",
           mapQuery: "Amer Fort Road, Jaipur",
         },
-        dressCode: "Evening formal",
-        description: "Dinner, toasts and dancing to close the celebrations in style.",
-        wash: "#b3c1a4",
+        description:
+          "Dinner, toasts and dancing to close the celebrations in style.",
+        wash: "#dfd2bb",
         flower: "jasmine",
       },
     ],
@@ -167,11 +191,16 @@ export const wedding: WeddingData = {
       address: "Amer Fort Road, Jaipur, Rajasthan 302028",
       mapQuery: "Amer Fort Road, Jaipur",
     },
+    gettingThereLabel: "Getting there",
     notes: [
-      "25 minutes from Jaipur International Airport",
-      "Valet parking at the main gate",
-      "Shuttles from partner hotels every 30 minutes",
+      { icon: "plane", text: "25 minutes from Jaipur International Airport" },
+      { icon: "car", text: "Valet parking at the main gate" },
+      {
+        icon: "shuttle",
+        text: "Shuttles from partner hotels every 30 minutes",
+      },
     ],
+    hostingLabel: "Celebrations here",
     directionsLabel: "Get directions",
     mapTitle: "Map showing the wedding venue",
   },
@@ -191,13 +220,6 @@ export const wedding: WeddingData = {
       author: "Vyacheslav Argenberg",
       license: "CC BY 4.0",
       url: "https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Sunset_on_Lake_Pichola.jpg",
-    },
-    {
-      what: "Photo",
-      title: "City Palace at dusk",
-      author: "Kandukuru Nagarjun",
-      license: "CC BY 2.0",
-      url: "https://commons.wikimedia.org/wiki/File:City_Palace_at_dusk_(51728934155).jpg",
     },
     {
       what: "Painting",
@@ -231,7 +253,7 @@ export const wedding: WeddingData = {
 
   navigation: [
     { id: "home", label: "Home" },
-    { id: "story", label: "Story" },
+    { id: "countdown", label: "Countdown" },
     { id: "events", label: "Celebrations" },
     { id: "venue", label: "Venue" },
   ],

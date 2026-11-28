@@ -7,7 +7,7 @@ import { Events } from "@/components/shared/Events";
 import { Hero } from "@/components/shared/Hero";
 import { IntroProvider } from "@/components/shared/IntroProvider";
 import { MusicToggle } from "@/components/shared/MusicToggle";
-import { Story } from "@/components/shared/Story";
+import { Countdown } from "@/components/shared/Countdown";
 import { Venue } from "@/components/shared/Venue";
 
 export default function Home() {
@@ -18,7 +18,7 @@ export default function Home() {
         <ScrollProgress />
         <main className="overflow-x-clip">
           <Hero />
-          <Story />
+          <Countdown />
           <Events />
           <Venue />
           <Closing />

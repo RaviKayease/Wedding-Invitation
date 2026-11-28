@@ -1,61 +1,131 @@
+import type { ComponentType, SVGProps } from "react";
 import { Section } from "@/components/layout/Section";
-import { ArchPhoto } from "@/components/ui/ArchPhoto";
-import { Botanical } from "@/components/ui/Botanical";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { MapPinIcon } from "@/components/ui/Icons";
+import {
+  CarIcon,
+  MapPinIcon,
+  PlaneIcon,
+  ShuttleIcon,
+} from "@/components/ui/Icons";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { wedding } from "@/data/wedding";
+import type { VenueNote } from "@/types/wedding";
+import { formatTimeRange } from "@/utils/date";
 import { mapsEmbedUrl, mapsSearchUrl } from "@/utils/links";
 
+const NOTE_ICONS: Record<
+  VenueNote["icon"],
+  ComponentType<SVGProps<SVGSVGElement>>
+> = {
+  plane: PlaneIcon,
+  car: CarIcon,
+  shuttle: ShuttleIcon,
+};
+
+/** The main venue: a large framed map with directions, travel tips, and the ceremonies held there. */
 export function Venue() {
-  const { venue, images } = wedding;
+  const { venue, events, site } = wedding;
+  const day = new Intl.DateTimeFormat(site.locale, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: site.timeZone,
+  });
+  const hosted = events.items.filter(
+    (item) => item.venue.mapQuery === venue.venue.mapQuery,
+  );
 
   return (
     <Section id="venue" tone="sand" edge seed={4} className="overflow-hidden">
-      <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
-        <div className="relative mx-auto w-full max-w-[540px]">
-          <ArchPhoto image={images.venue} className="h-[62svh] w-full lg:h-[80svh]" sizes="(min-width: 1024px) 40vw, 90vw" />
-          <Botanical name="rose" rotate={-18} pivot="50% 100%" duration={8} parallax={40} className="absolute -bottom-16 -left-16 w-48 md:w-64 lg:-left-24 lg:w-80" />
-        </div>
+      <SectionTitle eyebrow={venue.eyebrow} title={venue.venue.name} />
+      <Reveal className="mt-5 text-center">
+        <p className="inline-flex items-start gap-2 font-body text-xl text-umber">
+          <MapPinIcon className="mt-1.5 size-4 shrink-0 text-gold" />
+          {venue.venue.address}
+        </p>
+      </Reveal>
 
-        <div className="text-center lg:text-left">
-          <Reveal>
-            <p className="font-caps text-xs uppercase tracking-[0.32em] text-umber md:text-sm">{venue.eyebrow}</p>
-            <h2 className="mt-3 font-display text-[clamp(3rem,6vw,5.5rem)] font-medium leading-[1.02] text-cocoa">{venue.venue.name}</h2>
-            <p className="mt-5 inline-flex items-start gap-2 font-body text-xl text-umber">
-              <MapPinIcon className="mt-1.5 size-4 shrink-0 text-gold" />
-              {venue.venue.address}
+      <div className="mx-auto mt-16 grid max-w-6xl items-start gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
+        {/* Framed map, with the way there right underneath */}
+        <Reveal className="paper rounded-[2rem] p-3 shadow-lift [--paper:#f8f1e6]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] lg:aspect-[16/11]">
+            <iframe
+              src={mapsEmbedUrl(venue.venue.mapQuery)}
+              title={venue.mapTitle}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              className="absolute inset-0 size-full border-0 sepia-[0.3] saturate-[0.8]"
+            />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 px-4 pb-3 pt-5">
+            <p className="font-display text-2xl italic text-cocoa">
+              {venue.venue.name}
             </p>
-          </Reveal>
-
-          <RevealGroup className="mx-auto mt-10 max-w-md space-y-4 text-left lg:mx-0">
-            {venue.notes.map((note) => (
-              <RevealItem key={note} className="flex items-start gap-4 font-body text-xl text-cocoa">
-                <span aria-hidden="true" className="mt-3 size-1.5 shrink-0 rounded-full bg-sage" />
-                {note}
-              </RevealItem>
-            ))}
-          </RevealGroup>
-
-          <Reveal delay={0.2} className="mt-10">
             <ButtonLink href={mapsSearchUrl(venue.venue.mapQuery)} external>
               <MapPinIcon className="size-4" />
               {venue.directionsLabel}
             </ButtonLink>
-          </Reveal>
+          </div>
+        </Reveal>
 
-          <Reveal delay={0.3} className="paper mx-auto mt-12 max-w-xl rounded-[1.75rem] p-2.5 shadow-lift [--paper:#f8f1e6] lg:mx-0">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.4rem]">
-              <iframe
-                src={mapsEmbedUrl(venue.venue.mapQuery)}
-                title={venue.mapTitle}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="absolute inset-0 size-full border-0 sepia-[0.3] saturate-[0.8]"
-              />
+        <div className="space-y-12">
+          <div>
+            <Reveal>
+              <p className="font-caps text-xs uppercase tracking-[0.32em] text-umber md:text-sm">
+                {venue.gettingThereLabel}
+              </p>
+            </Reveal>
+            <RevealGroup className="mt-5 grid gap-4">
+              {venue.notes.map((note) => {
+                const Icon = NOTE_ICONS[note.icon];
+                return (
+                  <RevealItem
+                    key={note.text}
+                    className="paper flex items-center gap-5 rounded-2xl px-5 py-4 shadow-paper [--paper:#f8f1e6]"
+                  >
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold/12 text-gold">
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="font-body text-lg leading-snug text-cocoa">
+                      {note.text}
+                    </span>
+                  </RevealItem>
+                );
+              })}
+            </RevealGroup>
+          </div>
+
+          {hosted.length > 0 ? (
+            <div>
+              <Reveal>
+                <p className="font-caps text-xs uppercase tracking-[0.32em] text-umber md:text-sm">
+                  {venue.hostingLabel}
+                </p>
+              </Reveal>
+              <RevealGroup className="mt-5 divide-y divide-gold/25 border-y border-gold/25">
+                {hosted.map((item) => (
+                  <RevealItem key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
+                    >
+                      <span className="font-display text-3xl italic text-cocoa transition-colors group-hover:text-gold">
+                        {item.name}
+                      </span>
+                      <span className="text-right font-body text-base text-umber">
+                        {day.format(new Date(item.start))}
+                        <span className="block text-sm">
+                          {formatTimeRange(item.start, item.end, site)}
+                        </span>
+                      </span>
+                    </a>
+                  </RevealItem>
+                ))}
+              </RevealGroup>
             </div>
-          </Reveal>
+          ) : null}
         </div>
       </div>
     </Section>

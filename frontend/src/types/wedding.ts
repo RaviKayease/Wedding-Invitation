@@ -34,17 +34,16 @@ export interface WeddingEvent {
   start: string;
   end: string;
   venue: Venue;
-  dressCode: string;
   description: string;
-  /** Soft watercolour wash inside the arch, any CSS colour, for example "#e7c27d". */
+  /** Soft colour of this ceremony's section, any CSS colour, for example "#e7c27d". */
   wash: string;
-  /** Which watercolour flower sits in the arch. */
+  /** Which watercolour flower decorates the section. */
   flower: FloralName;
 }
 
-export interface StoryMoment {
-  year: string;
-  title: string;
+/** A travel tip in the venue section, with a small icon. */
+export interface VenueNote {
+  icon: "plane" | "car" | "shuttle";
   text: string;
 }
 
@@ -57,7 +56,7 @@ export interface Credit {
   url: string;
 }
 
-export type SectionId = "home" | "story" | "events" | "venue" | "closing";
+export type SectionId = "home" | "countdown" | "events" | "venue" | "closing";
 
 export interface NavItem {
   id: SectionId;
@@ -87,10 +86,8 @@ export interface WeddingData {
   /** City shown under the date. */
   location: string;
   images: {
-    /** Photo in the hero arch. */
+    /** Scenic photo behind the thank-you section. */
     hero: ImageAsset;
-    /** Photo in the venue arch and the thank-you section. */
-    venue: ImageAsset;
     florals: Record<FloralName, ImageAsset>;
   };
   music: {
@@ -112,19 +109,20 @@ export interface WeddingData {
     invite: string;
     scrollLabel: string;
   };
-  story: {
+  countdown: {
     eyebrow: string;
     title: string;
-    subtitle: string;
-    moments: StoryMoment[];
+    /** Names under each number. */
+    units: { days: string; hours: string; minutes: string; seconds: string };
+    /** Shown instead of the numbers once the wedding has begun. */
+    doneLabel: string;
   };
   events: {
     eyebrow: string;
     title: string;
     subtitle: string;
-    openHint: string;
-    closeLabel: string;
-    dressCodeLabel: string;
+    /** Heading over the calendar buttons in each ceremony. */
+    calendarLabel: string;
     googleCalendarLabel: string;
     icsLabel: string;
     directionsLabel: string;
@@ -133,7 +131,10 @@ export interface WeddingData {
   venue: {
     eyebrow: string;
     venue: Venue;
-    notes: string[];
+    gettingThereLabel: string;
+    notes: VenueNote[];
+    /** Heading over the list of ceremonies held at this venue. */
+    hostingLabel: string;
     directionsLabel: string;
     mapTitle: string;
   };

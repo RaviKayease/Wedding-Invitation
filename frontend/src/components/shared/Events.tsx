@@ -1,21 +1,27 @@
 import { Section } from "@/components/layout/Section";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { wedding } from "@/data/wedding";
 import { googleCalendarUrl, icsDataUrl } from "@/utils/calendar";
 import { formatLongDate, formatTimeRange } from "@/utils/date";
 import { mapsSearchUrl } from "@/utils/links";
-import { Celebrations, type CelebrationData } from "./Celebrations";
+import { Ceremony, type CeremonyData } from "./Ceremony";
 
-/** Formats every event on the server, then hands them to the animated arches. */
+/** A short introduction, then every ceremony in its own full-width section. Dates are formatted on the server. */
 export function Events() {
   const { events, site, couple } = wedding;
   const coupleNames = `${couple.partnerOne.firstName} & ${couple.partnerTwo.firstName}`;
-  const short = new Intl.DateTimeFormat(site.locale, { day: "numeric", month: "short", timeZone: site.timeZone });
+  const short = new Intl.DateTimeFormat(site.locale, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: site.timeZone,
+  });
 
-  const items: CelebrationData[] = events.items.map((item) => {
+  const items: CeremonyData[] = events.items.map((item) => {
     const calendarEvent = {
       id: item.id,
       title: `${item.name} · ${coupleNames}`,
-      details: `${item.description}\n${events.dressCodeLabel}: ${item.dressCode}`,
+      details: item.description,
       location: `${item.venue.name}, ${item.venue.address}`,
       start: item.start,
       end: item.end,
@@ -25,7 +31,6 @@ export function Events() {
       name: item.name,
       tagline: item.tagline,
       description: item.description,
-      dressCode: item.dressCode,
       wash: item.wash,
       flower: item.flower,
       venueName: item.venue.name,
@@ -39,20 +44,25 @@ export function Events() {
     };
   });
 
+  const labels = {
+    calendar: events.calendarLabel,
+    googleCalendar: events.googleCalendarLabel,
+    ics: events.icsLabel,
+    directions: events.directionsLabel,
+  };
+
   return (
-    <Section id="events" tone="paper" edge seed={3}>
-      <Celebrations
-        items={items}
-        heading={{ eyebrow: events.eyebrow, title: events.title, subtitle: events.subtitle }}
-        labels={{
-          openHint: events.openHint,
-          close: events.closeLabel,
-          dressCode: events.dressCodeLabel,
-          googleCalendar: events.googleCalendarLabel,
-          ics: events.icsLabel,
-          directions: events.directionsLabel,
-        }}
-      />
-    </Section>
+    <>
+      <Section id="events" tone="paper" edge seed={3} className="pb-8 md:pb-10">
+        <SectionTitle
+          eyebrow={events.eyebrow}
+          title={events.title}
+          subtitle={events.subtitle}
+        />
+      </Section>
+      {items.map((item, index) => (
+        <Ceremony key={item.id} item={item} index={index} labels={labels} />
+      ))}
+    </>
   );
 }

@@ -67,7 +67,7 @@ export function HeroScene({ date }: { date: DateParts }) {
       </div>
 
       <motion.a
-        href="#story"
+        href="#countdown"
         className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 font-caps text-[0.65rem] uppercase tracking-[0.35em] text-umber max-lg:hidden"
         initial={{ opacity: 0 }}
         animate={{ opacity: opened ? 1 : 0 }}
