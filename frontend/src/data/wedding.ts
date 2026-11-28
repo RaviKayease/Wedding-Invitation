@@ -59,8 +59,6 @@ export const wedding: WeddingData = {
   },
 
   opening: {
-    eyebrow: "Wedding Invitation",
-    title: "Meera & Aarav",
     tapLabel: "Tap to open",
     openLabel: "Open the invitation",
     skipLabel: "Skip",

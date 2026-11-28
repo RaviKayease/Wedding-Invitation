@@ -102,8 +102,7 @@ export interface WeddingData {
     pauseLabel: string;
   };
   opening: {
-    eyebrow: string;
-    title: string;
+    /** Text on the badge in the middle of the doors. */
     tapLabel: string;
     openLabel: string;
     skipLabel: string;
