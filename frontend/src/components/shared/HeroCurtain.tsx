@@ -35,13 +35,13 @@ const NARROW_HALF_PX = 384;
 const DRAPE = {
   wide: { slide: 0.46, top: 0.46, tie: 0.17, floor: 0.26 },
   // Phones: a slimmer drape so it never covers the names and date.
-  narrow: { slide: 0.24, top: 0.22, tie: 0.12, floor: 0.17 },
+  narrow: { slide: 0.38, top: 0.38, tie: 0.2, floor: 0.28 },
 };
 type Drape = (typeof DRAPE)["wide"];
 /** Slimmer drape once the guest scrolls past the hero, so the curtains frame the page without covering it. */
 const TIGHT = {
   wide: { top: 0.16, tie: 0.075, floor: 0.12 },
-  narrow: { top: 0.12, tie: 0.06, floor: 0.09 },
+  narrow: { top: 0.16, tie: 0.09, floor: 0.12 },
 };
 const TIGHT_SECONDS = 0.9;
 

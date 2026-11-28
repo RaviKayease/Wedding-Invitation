@@ -49,7 +49,7 @@ export function HeroScene({ date }: { date: DateParts }) {
       className="paper relative min-h-svh overflow-hidden [--paper:#f5ecdf]"
     >
       {/* Only the invitation text, centred on the stage between the curtains */}
-      <div className="relative flex min-h-svh items-center justify-center px-[max(2.75rem,12vw)] pb-20 lg:px-[22vw] pt-[clamp(110px,17vh,180px)] lg:pb-16">
+      <div className="relative flex min-h-svh items-center justify-center px-[max(4.25rem,17vw)] pb-20 lg:px-[22vw] pt-[clamp(110px,17vh,180px)] lg:pb-16">
         <motion.div style={{ y: textY }} className="relative z-20 text-center">
           <motion.div initial="hidden" animate={state} variants={content}>
             <motion.p
