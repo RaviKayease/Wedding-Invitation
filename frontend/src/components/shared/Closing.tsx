@@ -27,10 +27,10 @@ function Divider({ className = "" }: { className?: string }) {
   );
 }
 
-/** Satin ribbon curling in from the right; it draws itself in when the section appears. */
+/** Satin ribbon that comes out from behind the right curtain and curls down; it draws itself in when the section appears. */
 function Ribbon({ className }: { className: string }) {
   const path =
-    "M392 10 C 250 110, 360 250, 230 330 S 90 500, 250 590 S 400 690, 300 720";
+    "M470 40 C 360 50, 300 150, 250 250 S 130 440, 220 550 S 380 650, 290 720";
   const draw = {
     initial: { pathLength: 0 },
     whileInView: { pathLength: 1 },
@@ -41,6 +41,7 @@ function Ribbon({ className }: { className: string }) {
     <svg
       viewBox="0 0 400 730"
       aria-hidden="true"
+      overflow="visible"
       className={`absolute drop-shadow-[0_10px_12px_rgb(75_58_46/0.18)] ${className}`}
     >
       <defs>
@@ -133,6 +134,9 @@ export function Closing() {
         />
       </Drift>
 
+      {/* satin ribbon pinned to the right edge, its start hidden under the right curtain */}
+      <Ribbon className="bottom-[4%] right-0 w-[30vw] lg:bottom-auto lg:top-[10%] lg:w-[min(22vw,320px)]" />
+
       {/*
         Everything is placed around the card itself, so the arrangement stays together on every screen:
         wide screens spread the envelope, flowers, seals and ribbon to the sides (as on desktop);
@@ -192,7 +196,7 @@ export function Closing() {
           className="absolute -bottom-[44%] -left-[10%] z-20 w-[46%] lg:-bottom-[24%] lg:-left-[42%] lg:w-[50%]"
         />
 
-        {/* two loose seals and a satin ribbon on the right */}
+        {/* two loose seals on the right */}
         <Seal
           className="-top-[30%] right-[6%] z-10 w-[15%] lg:-right-[30%] lg:-top-[4%] lg:w-[15%]"
           rotate={8}
@@ -203,7 +207,6 @@ export function Closing() {
           rotate={-14}
           delay={1.3}
         />
-        <Ribbon className="-bottom-[42%] right-[2%] w-[28%] lg:-right-[48%] lg:bottom-auto lg:top-[4%] lg:w-[42%]" />
 
         {/* the card */}
         <motion.div
