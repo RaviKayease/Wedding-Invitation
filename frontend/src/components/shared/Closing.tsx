@@ -28,7 +28,7 @@ function Divider({ className = "" }: { className?: string }) {
 }
 
 /** Satin ribbon curling in from the right; it draws itself in when the section appears. */
-function Ribbon() {
+function Ribbon({ className }: { className: string }) {
   const path =
     "M392 10 C 250 110, 360 250, 230 330 S 90 500, 250 590 S 400 690, 300 720";
   const draw = {
@@ -41,8 +41,7 @@ function Ribbon() {
     <svg
       viewBox="0 0 400 730"
       aria-hidden="true"
-      // phones: curls up from the lower right behind the card; wide screens: down the right side
-      className="absolute -right-8 bottom-[1%] w-[30vw] drop-shadow-[0_10px_12px_rgb(75_58_46/0.18)] md:-right-6 md:bottom-auto md:top-[12%] md:w-[min(26vw,300px)]"
+      className={`absolute drop-shadow-[0_10px_12px_rgb(75_58_46/0.18)] ${className}`}
     >
       <defs>
         <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
@@ -116,7 +115,7 @@ export function Closing() {
       id="closing"
       aria-labelledby="closing-title"
       // exactly one screen tall and wide, with the card centred
-      className="paper relative flex h-svh min-h-[560px] w-full items-center justify-center overflow-hidden px-6 md:px-12"
+      className="paper relative flex h-svh min-h-[600px] w-full items-center justify-center overflow-hidden"
       style={{ "--paper": PAPER } as CSSProperties}
     >
       <DeckleEdge color={PAPER} seed={5} />
@@ -134,132 +133,131 @@ export function Closing() {
         />
       </Drift>
 
-      <div className="relative h-full w-full max-w-[1200px]">
-        <div className="absolute inset-0 flex items-center justify-center">
-          {/* envelope tucked behind the card, sealed with wax */}
-          <motion.div
-            aria-hidden="true"
-            className="absolute -left-[10%] top-[4%] aspect-[4/3] w-[66vw] md:left-[2%] md:top-[6%] md:w-[min(40vw,440px)]"
-            initial={{ opacity: 0, x: -60, rotate: -14 }}
-            whileInView={{ opacity: 1, x: 0, rotate: -9 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 1.3, ease: EASE_SOFT }}
+      {/*
+        Everything is placed around the card itself, so the arrangement stays together on every screen:
+        wide screens spread the envelope, flowers, seals and ribbon to the sides (as on desktop);
+        phones and portrait tablets stack them above and below the card, where there is room.
+      */}
+      <div className="relative w-[min(82vw,560px)] lg:w-[min(46vw,600px)]">
+        {/* envelope tucked behind the card, sealed with wax */}
+        <motion.div
+          aria-hidden="true"
+          className="absolute -left-[6%] -top-[40%] aspect-[4/3] w-[60%] lg:-left-[44%] lg:-top-[6%] lg:w-[72%]"
+          initial={{ opacity: 0, x: -50, rotate: -14 }}
+          whileInView={{ opacity: 1, x: 0, rotate: -9 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1.3, ease: EASE_SOFT }}
+        >
+          <div className="paper absolute inset-0 rounded-[3px] shadow-lift [--paper:#f3e9d8]" />
+          <svg
+            viewBox="0 0 400 300"
+            preserveAspectRatio="none"
+            className="absolute inset-0 size-full"
           >
-            <div className="paper absolute inset-0 rounded-[3px] shadow-lift [--paper:#f3e9d8]" />
-            <svg
-              viewBox="0 0 400 300"
-              preserveAspectRatio="none"
-              className="absolute inset-0 size-full"
-            >
-              <path
-                d="M0 0 L200 150 L400 0"
-                fill="rgb(120 96 70 / 0.05)"
-                stroke="rgb(120 96 70 / 0.22)"
-                strokeWidth={1.2}
-              />
-              <path
-                d="M0 300 L170 140 M400 300 L230 140"
-                stroke="rgb(120 96 70 / 0.16)"
-                strokeWidth={1}
-              />
-            </svg>
-            <Seal
-              className="left-[42%] top-[38%] w-[17%]"
-              rotate={-6}
-              delay={0.9}
+            <path
+              d="M0 0 L200 150 L400 0"
+              fill="rgb(120 96 70 / 0.05)"
+              stroke="rgb(120 96 70 / 0.22)"
+              strokeWidth={1.2}
             />
-          </motion.div>
-
-          {/* white rose and small blossoms at the lower left */}
-          <Botanical
-            name="jasmine"
-            rotate={-28}
-            pivot="50% 100%"
-            duration={8}
-            parallax={30}
-            className="absolute -left-[8%] -top-[1%] z-10 w-[30vw] md:-left-4 md:top-[-6%] md:w-[min(30vw,230px)]"
-          />
-          <Botanical
-            name="rose"
-            rotate={-12}
-            pivot="50% 100%"
-            duration={9}
-            delay={1.5}
-            parallax={40}
-            className="absolute -bottom-6 -left-[6%] z-20 w-[42vw] md:-bottom-10 md:left-[1%] md:w-[min(36vw,300px)]"
-          />
-
-          {/* two loose seals and a satin ribbon on the right */}
+            <path
+              d="M0 300 L170 140 M400 300 L230 140"
+              stroke="rgb(120 96 70 / 0.16)"
+              strokeWidth={1}
+            />
+          </svg>
           <Seal
-            className="right-[6%] top-[5%] z-10 w-[15vw] md:right-[9%] md:top-[2%] md:w-[min(11vw,92px)]"
-            rotate={8}
-            delay={1.1}
+            className="left-[42%] top-[38%] w-[17%]"
+            rotate={-6}
+            delay={0.9}
           />
-          <Seal
-            className="right-[20%] top-[12%] z-10 w-[12vw] md:right-[3%] md:top-[13%] md:w-[min(10vw,84px)]"
-            rotate={-14}
-            delay={1.3}
-          />
-          <Ribbon />
+        </motion.div>
 
-          {/* the card */}
-          <motion.div
-            className="paper relative z-10 mx-auto w-[80vw] max-w-[600px] md:w-full rounded-[4px] px-8 py-[clamp(2rem,7vh,4rem)] text-center shadow-[0_2px_2px_rgb(75_58_46/0.06),0_40px_70px_-30px_rgb(75_58_46/0.5)] [--paper:#f8efe0] md:px-14"
-            initial={{ opacity: 0, y: 70, rotate: -2.5 }}
-            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 1.4, ease: EASE_SOFT, delay: 0.2 }}
+        {/* small blossoms upper left, white rose lower left */}
+        <Botanical
+          name="jasmine"
+          rotate={-28}
+          pivot="50% 100%"
+          duration={8}
+          parallax={20}
+          className="absolute -left-[16%] -top-[46%] z-20 w-[34%] lg:-left-[52%] lg:-top-[26%] lg:w-[38%]"
+        />
+        <Botanical
+          name="rose"
+          rotate={-12}
+          pivot="50% 100%"
+          duration={9}
+          delay={1.5}
+          parallax={20}
+          className="absolute -bottom-[44%] -left-[10%] z-20 w-[46%] lg:-bottom-[24%] lg:-left-[42%] lg:w-[50%]"
+        />
+
+        {/* two loose seals and a satin ribbon on the right */}
+        <Seal
+          className="-top-[30%] right-[6%] z-10 w-[15%] lg:-right-[30%] lg:-top-[4%] lg:w-[15%]"
+          rotate={8}
+          delay={1.1}
+        />
+        <Seal
+          className="-top-[17%] -right-[6%] z-10 w-[12%] lg:-right-[42%] lg:top-[14%] lg:w-[13%]"
+          rotate={-14}
+          delay={1.3}
+        />
+        <Ribbon className="-bottom-[42%] right-[2%] w-[28%] lg:-right-[48%] lg:bottom-auto lg:top-[4%] lg:w-[42%]" />
+
+        {/* the card */}
+        <motion.div
+          className="paper relative z-10 w-full rounded-[4px] px-6 py-[clamp(1.75rem,5.5vh,3.75rem)] text-center shadow-[0_2px_2px_rgb(75_58_46/0.06),0_40px_70px_-30px_rgb(75_58_46/0.5)] [--paper:#f8efe0] sm:px-10 lg:px-14"
+          initial={{ opacity: 0, y: 60, rotate: -2.5 }}
+          whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1.4, ease: EASE_SOFT, delay: 0.2 }}
+        >
+          <p className="font-caps text-[0.65rem] uppercase tracking-[0.3em] text-umber sm:text-xs lg:text-sm">
+            {closing.eyebrow}
+          </p>
+          <Divider className="mt-[clamp(0.6rem,1.6vh,1rem)]" />
+          <h2
+            id="closing-title"
+            className="mt-[clamp(0.75rem,2.2vh,1.5rem)] font-display text-[clamp(2.6rem,min(10vw,8.5vh),5.5rem)] font-medium italic leading-none text-cocoa"
           >
-            <p className="font-caps text-xs uppercase tracking-[0.3em] text-umber md:text-sm">
-              {closing.eyebrow}
-            </p>
-            <Divider className="mt-4" />
-            <h2
-              id="closing-title"
-              className="mt-[min(1.5rem,2.5vh)] font-display text-[clamp(3rem,min(8vw,10vh),6rem)] font-medium italic leading-none text-cocoa"
-            >
-              {closing.title}
-            </h2>
-            <p className="mx-auto mt-6 max-w-[22em] font-body text-xl italic text-umber md:text-2xl">
-              {closing.message}
-            </p>
-            <Divider className="mt-7" />
-            <p className="mt-7 font-display text-4xl font-medium text-cocoa md:text-5xl">
-              {couple.partnerOne.firstName}{" "}
-              <span className="text-gold">&amp;</span>{" "}
-              {couple.partnerTwo.firstName}
-            </p>
-            <p className="mt-4 font-caps text-sm uppercase tracking-[0.3em] text-umber">
-              {date.day}
-              <span aria-hidden="true" className="mx-2 text-gold">
-                ·
-              </span>
-              {date.month}
-              <span aria-hidden="true" className="mx-2 text-gold">
-                ·
-              </span>
-              {date.year}
-            </p>
-            {/* small flourish */}
-            <svg
-              viewBox="0 0 120 16"
-              aria-hidden="true"
-              className="mx-auto mt-6 w-24 text-gold/80"
-            >
-              <path
-                d="M2 8h38M80 8h38"
-                stroke="currentColor"
-                strokeWidth="0.8"
-              />
-              <path
-                d="M44 8c6-7 12-7 16 0c4 7 10 7 16 0c-6 6-12 6-16 0c-4-6-10-6-16 0Z"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.9"
-              />
-            </svg>
-          </motion.div>
-        </div>
+            {closing.title}
+          </h2>
+          <p className="mx-auto mt-[clamp(0.75rem,2.2vh,1.5rem)] max-w-[20em] font-body text-[clamp(1.05rem,2.4vh,1.5rem)] italic leading-snug text-umber">
+            {closing.message}
+          </p>
+          <Divider className="mt-[clamp(0.9rem,2.6vh,1.75rem)]" />
+          <p className="mt-[clamp(0.9rem,2.6vh,1.75rem)] font-display text-[clamp(1.9rem,min(7vw,5.5vh),3rem)] font-medium leading-tight text-cocoa">
+            {couple.partnerOne.firstName}{" "}
+            <span className="text-gold">&amp;</span>{" "}
+            {couple.partnerTwo.firstName}
+          </p>
+          <p className="mt-[clamp(0.5rem,1.4vh,1rem)] font-caps text-[0.7rem] uppercase tracking-[0.28em] text-umber sm:text-sm">
+            {date.day}
+            <span aria-hidden="true" className="mx-2 text-gold">
+              ·
+            </span>
+            {date.month}
+            <span aria-hidden="true" className="mx-2 text-gold">
+              ·
+            </span>
+            {date.year}
+          </p>
+          {/* small flourish */}
+          <svg
+            viewBox="0 0 120 16"
+            aria-hidden="true"
+            className="mx-auto mt-[clamp(0.9rem,2.4vh,1.5rem)] w-20 text-gold/80 sm:w-24"
+          >
+            <path d="M2 8h38M80 8h38" stroke="currentColor" strokeWidth="0.8" />
+            <path
+              d="M44 8c6-7 12-7 16 0c4 7 10 7 16 0c-6 6-12 6-16 0c-4-6-10-6-16 0Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.9"
+            />
+          </svg>
+        </motion.div>
       </div>
     </section>
   );
