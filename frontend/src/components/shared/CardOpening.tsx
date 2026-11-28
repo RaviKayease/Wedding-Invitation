@@ -83,12 +83,20 @@ function Door({ side, open, label }: { side: "left" | "right"; open: boolean; la
     >
       {/* Front of the card */}
       <div className="absolute inset-0 overflow-hidden backface-hidden" style={cardFace(left)}>
-        {/* Thick cream edge along the opening, with a soft shadow beside it */}
-        <div className="absolute inset-y-0" style={{ ...CARD_EDGE, [seam]: 0, width: EDGE }} />
-        <div
-          className={`absolute inset-y-0 ${left ? "bg-linear-to-l" : "bg-linear-to-r"} w-14 from-[rgb(30_38_24/0.3)] to-transparent`}
-          style={{ [seam]: EDGE }}
-        />
+        {/* Where the two covers meet: a rounded card edge (lit on one side, shaded on the other) and a hairline gap */}
+        {left ? (
+          <>
+            <div className="absolute inset-y-0 right-0 w-px bg-[rgb(24_31_19/0.6)]" />
+            <div className="absolute inset-y-0 right-px w-[5px] bg-linear-to-l from-[rgb(30_38_24/0.38)] to-transparent" />
+            <div className="absolute inset-y-0 right-[6px] w-12 bg-linear-to-l from-[rgb(30_38_24/0.12)] to-transparent" />
+          </>
+        ) : (
+          <>
+            <div className="absolute inset-y-0 left-0 w-[2px] bg-[rgb(246_248_232/0.32)]" />
+            <div className="absolute inset-y-0 left-[2px] w-[5px] bg-linear-to-r from-[rgb(246_248_232/0.16)] to-transparent" />
+            <div className="absolute inset-y-0 left-[7px] w-10 bg-linear-to-r from-[rgb(30_38_24/0.07)] to-transparent" />
+          </>
+        )}
         {/* Half of the badge; the other half is on the other door */}
         <div className="absolute top-1/2 size-[clamp(160px,32vw,230px)]" style={{ [seam]: 0, transform: `translate(${left ? "50%" : "-50%"}, -50%)` }}>
           <motion.div
