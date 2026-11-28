@@ -36,7 +36,7 @@ function CurtainHalf({ side, pulled }: { side: "left" | "right"; pulled: boolean
         // i = 0 sits against the wall, i = STRIPS - 1 is the pearl edge in the centre.
         const offset = i * STRIP_VW;
         const shift = i * (GATHER_VW / STRIPS) - offset;
-        const delay = 0.5 + (STRIPS - 1 - i) * 0.12;
+        const delay = 0.8 + (STRIPS - 1 - i) * 0.17;
         const turn = (i % 2 === 0 ? 1 : -1) * 56;
         const lead = i === STRIPS - 1;
         const fromHalfStart = left ? offset : 50 - offset - STRIP_VW;
@@ -53,8 +53,8 @@ function CurtainHalf({ side, pulled }: { side: "left" | "right"; pulled: boolean
             initial={false}
             animate={pulled ? { x: `${left ? shift : -shift}vw`, rotateY: left ? turn : -turn } : { x: "0vw", rotateY: 0 }}
             transition={{
-              x: { type: "spring", stiffness: 18, damping: 8.5, mass: 1, delay },
-              rotateY: { duration: 2.8, ease: [0.45, 0, 0.2, 1], delay },
+              x: { type: "spring", stiffness: 11, damping: 6.8, mass: 1, delay },
+              rotateY: { duration: 4, ease: [0.45, 0, 0.2, 1], delay },
             }}
           >
             {/* Folds darken as the cloth bunches */}
@@ -62,7 +62,7 @@ function CurtainHalf({ side, pulled }: { side: "left" | "right"; pulled: boolean
               className="absolute inset-0 bg-cocoa"
               initial={false}
               animate={{ opacity: pulled ? (i % 2 ? 0.18 : 0.05) : 0 }}
-              transition={{ duration: 2.4, delay }}
+              transition={{ duration: 3.4, delay }}
             />
             {lead ? <span aria-hidden="true" className={`absolute inset-y-0 ${left ? "right-0" : "left-0"} w-[11px]`} style={PEARLS} /> : null}
           </motion.div>
@@ -87,7 +87,7 @@ function TieBack({ side, show }: { side: "left" | "right"; show: boolean }) {
       style={{ width: `${GATHER_VW + 2}vw`, minWidth: 56 }}
       initial={false}
       animate={show ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.7, y: -12 }}
-      transition={{ type: "spring", stiffness: 160, damping: 14, delay: show ? 3.7 : 0 }}
+      transition={{ type: "spring", stiffness: 160, damping: 14, delay: show ? 5.3 : 0 }}
     >
       <defs>
         <radialGradient id={`hero-tie-${side}`} cx="38%" cy="32%" r="70%">
@@ -117,7 +117,7 @@ export function HeroCurtain() {
         style={{ backgroundImage: "url(/images/opening/valance.webp)", backgroundSize: "auto 100%", backgroundRepeat: "repeat-x" }}
         initial={{ y: "-115%" }}
         animate={{ y: opened ? "0%" : "-115%" }}
-        transition={opened ? { type: "spring", stiffness: 120, damping: 9, delay: 3.3 } : { duration: 0.3, ease: EASE_SOFT }}
+        transition={opened ? { type: "spring", stiffness: 100, damping: 8.5, delay: 4.8 } : { duration: 0.3, ease: EASE_SOFT }}
       />
     </div>
   );

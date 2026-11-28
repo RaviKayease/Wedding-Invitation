@@ -13,30 +13,43 @@ import { useIntro } from "./IntroProvider";
 
 const ASSETS = [
   "/images/textures/paper.webp",
-  "/images/opening/emboss-pattern.webp",
+  "/images/opening/scatter-left.webp",
+  "/images/opening/scatter-right.webp",
   "/images/opening/badge.webp",
   "/images/opening/curtain.webp",
   "/images/opening/valance.webp",
 ];
 
 /** Milliseconds after the tap. */
-const HERO_STARTS_AT = 1700;
-const DOORS_REMOVED_AT = 3700;
-const DOOR_SECONDS = 3;
+const HERO_STARTS_AT = 2600;
+const DOORS_REMOVED_AT = 5800;
+const DOOR_SECONDS = 5.2;
 
-const BOOK = [0.55, 0, 0.25, 1] as const;
+/*
+ * On screen a turning door looks as wide as cos(angle), which shrinks fastest near the end of the turn.
+ * So instead of easing the angle, we ease the visible width (slow start, slow finish) and convert it back to angles.
+ * The door then narrows evenly and gently all the way to the edge, with no rush at the end.
+ */
+const DOOR_STEPS = 30;
+const DOOR_ANGLES = Array.from({ length: DOOR_STEPS + 1 }, (_, i) => {
+  const p = i / DOOR_STEPS;
+  const eased = -(Math.cos(Math.PI * p) - 1) / 2;
+  const width = Math.min(1, Math.max(0, 1 - eased));
+  return Math.round((Math.acos(width) * 180) / Math.PI * 100) / 100;
+}).concat(96);
 const SAGE = "#8e9a7b";
 /** Card thickness. */
 const EDGE = "clamp(7px, 0.9vw, 12px)";
 
 type Phase = "idle" | "opening" | "done";
 
-/** Sage card face: pressed-leaf pattern over paper grain. The right door continues the pattern from the left. */
+/** Sage card face: a few pressed leaves scattered at random over paper grain (each door has its own layout). */
 const cardFace = (left: boolean): CSSProperties => ({
   backgroundColor: SAGE,
-  backgroundImage: "url(/images/opening/emboss-pattern.webp), url(/images/textures/paper.webp)",
-  backgroundSize: "clamp(300px, 34vw, 440px) auto, 480px 480px",
-  backgroundPosition: left ? "0 0, 0 0" : "-50vw 0, 0 0",
+  backgroundImage: `url(/images/opening/scatter-${left ? "left" : "right"}.webp), url(/images/textures/paper.webp)`,
+  backgroundSize: "cover, 480px 480px",
+  backgroundPosition: "center, 0 0",
+  backgroundRepeat: "no-repeat, repeat",
   boxShadow: "inset 0 2px 0 rgb(255 255 255 / 0.22), inset 0 -3px 6px rgb(30 38 24 / 0.25)",
 });
 
@@ -66,8 +79,8 @@ function Door({ side, open, label }: { side: "left" | "right"; open: boolean; la
     <motion.div
       className={`absolute inset-y-0 ${left ? "left-0 origin-left" : "right-0 origin-right"} w-[calc(50%+1px)] transform-3d will-change-transform`}
       initial={false}
-      animate={{ rotateY: open ? (left ? -180 : 180) : 0 }}
-      transition={{ duration: DOOR_SECONDS, ease: BOOK, delay: 0.25 }}
+      animate={{ rotateY: open ? DOOR_ANGLES.map((a) => (left ? -a : a)) : 0 }}
+      transition={{ duration: DOOR_SECONDS, ease: "linear", delay: 0.25 }}
     >
       {/* Front of the card */}
       <div className="absolute inset-0 overflow-hidden backface-hidden" style={cardFace(left)}>

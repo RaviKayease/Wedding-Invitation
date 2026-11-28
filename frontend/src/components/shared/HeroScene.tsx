@@ -12,7 +12,7 @@ import { useIntro } from "./IntroProvider";
 
 const content: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.18, delayChildren: 2.6 } },
+  show: { transition: { staggerChildren: 0.18, delayChildren: 3.8 } },
 };
 
 const rise: Variants = {
@@ -74,7 +74,7 @@ export function HeroScene({ date }: { date: DateParts }) {
         <ArchPhoto
           image={images.hero}
           show={opened}
-          delay={2.4}
+          delay={3.6}
           sizes="(min-width: 1024px) 38vw, 85vw"
           className="relative z-0 mx-auto h-[62svh] w-[min(84vw,440px)] lg:h-[78svh] lg:w-[min(36vw,540px)]"
         />
