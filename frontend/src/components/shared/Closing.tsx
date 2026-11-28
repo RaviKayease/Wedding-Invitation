@@ -107,14 +107,15 @@ function Seal({
  * a white rose and blossoms, loose seals and a satin ribbon, under drifting leaf shadows.
  */
 export function Closing() {
-  const { couple, closing, credits, weddingDate, site } = wedding;
+  const { couple, closing, weddingDate, site } = wedding;
   const date = dateParts(weddingDate, site);
 
   return (
     <section
       id="closing"
       aria-labelledby="closing-title"
-      className="paper relative overflow-hidden px-6 pb-24 pt-28 md:px-12 md:pb-28 md:pt-36"
+      // exactly one screen tall and wide, with the card centred
+      className="paper relative flex h-svh min-h-[560px] w-full items-center justify-center overflow-hidden px-6 md:px-12"
       style={{ "--paper": PAPER } as CSSProperties}
     >
       <DeckleEdge color={PAPER} seed={5} />
@@ -132,8 +133,8 @@ export function Closing() {
         />
       </Drift>
 
-      <div className="relative mx-auto max-w-[1200px]">
-        <div className="relative mx-auto min-h-[560px] md:min-h-[620px]">
+      <div className="relative h-full w-full max-w-[1200px]">
+        <div className="absolute inset-0 flex items-center justify-center">
           {/* envelope tucked behind the card, sealed with wax */}
           <motion.div
             aria-hidden="true"
@@ -202,7 +203,7 @@ export function Closing() {
 
           {/* the card */}
           <motion.div
-            className="paper relative z-10 mx-auto mt-6 w-full max-w-[600px] rounded-[4px] px-8 py-14 text-center shadow-[0_2px_2px_rgb(75_58_46/0.06),0_40px_70px_-30px_rgb(75_58_46/0.5)] [--paper:#f8efe0] md:mt-10 md:px-14 md:py-16"
+            className="paper relative z-10 mx-auto w-full max-w-[600px] rounded-[4px] px-8 py-[clamp(2rem,7vh,4rem)] text-center shadow-[0_2px_2px_rgb(75_58_46/0.06),0_40px_70px_-30px_rgb(75_58_46/0.5)] [--paper:#f8efe0] md:px-14"
             initial={{ opacity: 0, y: 70, rotate: -2.5 }}
             whileInView={{ opacity: 1, y: 0, rotate: 0 }}
             viewport={{ once: true, amount: 0.35 }}
@@ -214,7 +215,7 @@ export function Closing() {
             <Divider className="mt-4" />
             <h2
               id="closing-title"
-              className="mt-6 font-display text-[clamp(3.6rem,8vw,6rem)] font-medium italic leading-none text-cocoa"
+              className="mt-[min(1.5rem,2.5vh)] font-display text-[clamp(3rem,min(8vw,10vh),6rem)] font-medium italic leading-none text-cocoa"
             >
               {closing.title}
             </h2>
@@ -257,21 +258,6 @@ export function Closing() {
               />
             </svg>
           </motion.div>
-        </div>
-
-        {/* credits, as plain text */}
-        <div className="relative z-10 mx-auto mt-16 max-w-xl text-center font-body text-sm leading-relaxed text-umber/80">
-          <p className="font-caps text-[0.65rem] uppercase tracking-[0.3em]">
-            {closing.creditsLabel}
-          </p>
-          <ul className="mt-2 space-y-1">
-            {credits.map((credit) => (
-              <li key={credit.url}>
-                {credit.what}: <span className="italic">{credit.title}</span> by{" "}
-                {credit.author}, {credit.license}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

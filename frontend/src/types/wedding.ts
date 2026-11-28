@@ -128,7 +128,6 @@ export interface WeddingData {
     eyebrow: string;
     title: string;
     message: string;
-    creditsLabel: string;
   };
   credits: Credit[];
 }

@@ -196,10 +196,10 @@ export const wedding: WeddingData = {
     eyebrow: "With love & gratitude",
     title: "Thank You",
     message: "For being part of our beautiful beginning.",
-    creditsLabel: "Credits",
   },
 
-  // The music needs a credit under its free licence. The paintings are public domain.
+  // Sources, kept for the record (not shown on the page). The sitar sample is CC BY-SA 3.0: if the site goes
+  // public, show this credit somewhere. The paintings are public domain.
   credits: [
     {
       what: "Painting",
