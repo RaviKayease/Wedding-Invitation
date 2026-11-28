@@ -41,12 +41,6 @@ export interface WeddingEvent {
   flower: FloralName;
 }
 
-/** A travel tip in the venue section, with a small icon. */
-export interface VenueNote {
-  icon: "plane" | "car" | "shuttle";
-  text: string;
-}
-
 /** Credit line for a photo, painting or music track. */
 export interface Credit {
   what: string;
@@ -113,13 +107,16 @@ export interface WeddingData {
     eyebrow: string;
     title: string;
     subtitle: string;
+    /** Small headings inside each ceremony card. */
+    whenLabel: string;
+    whereLabel: string;
     items: WeddingEvent[];
   };
   venue: {
     eyebrow: string;
     venue: Venue;
     gettingThereLabel: string;
-    notes: VenueNote[];
+    notes: string[];
     /** Heading over the list of ceremonies held at this venue. */
     hostingLabel: string;
   };

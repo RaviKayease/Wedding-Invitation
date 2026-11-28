@@ -38,7 +38,12 @@ export function Events() {
         />
       </Section>
       {items.map((item, index) => (
-        <Ceremony key={item.id} item={item} index={index} />
+        <Ceremony
+          key={item.id}
+          item={item}
+          index={index}
+          labels={{ when: events.whenLabel, where: events.whereLabel }}
+        />
       ))}
     </>
   );

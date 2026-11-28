@@ -1,8 +1,12 @@
 import type { CSSProperties } from "react";
 import { Botanical } from "@/components/ui/Botanical";
 import { DeckleEdge } from "@/components/ui/DeckleEdge";
-import { CalendarIcon, ClockIcon, MapPinIcon } from "@/components/ui/Icons";
 import { Drift, SlideIn } from "@/components/ui/ScrollMotion";
+import {
+  CardLabel,
+  GoldDivider,
+  StationeryCard,
+} from "@/components/ui/StationeryCard";
 import type { FloralName } from "@/types/wedding";
 import { cx } from "@/utils/cx";
 
@@ -31,7 +35,10 @@ const PAPER = "#f5ecdf";
 export function Ceremony({
   item,
   index,
+  labels,
 }: {
+  /** Small headings inside the card. */
+  labels: { when: string; where: string };
   item: CeremonyData;
   index: number;
 }) {
@@ -110,32 +117,29 @@ export function Ceremony({
         </SlideIn>
 
         <SlideIn from={flip ? "left" : "right"} delay={0.15}>
-          <Drift
-            y={50}
-            className="paper relative rounded-[2rem] p-8 shadow-lift [--paper:#f8f1e6] md:p-10"
-          >
-            <ul className="space-y-5 font-body text-xl text-cocoa">
-              <li className="flex items-start gap-4">
-                <CalendarIcon className="mt-1 size-5 shrink-0 text-gold" />
+          <Drift y={50}>
+            {/* printed insert: when, where, and a line about the evening */}
+            <StationeryCard className="px-10 py-12 md:px-14 md:py-14">
+              <CardLabel>{labels.when}</CardLabel>
+              <p className="mt-3 font-display text-2xl font-medium text-cocoa md:text-3xl">
                 {item.dateLabel}
-              </li>
-              <li className="flex items-start gap-4">
-                <ClockIcon className="mt-1 size-5 shrink-0 text-gold" />
+              </p>
+              <p className="mt-1 font-body text-lg italic text-umber">
                 {item.timeLabel}
-              </li>
-              <li className="flex items-start gap-4">
-                <MapPinIcon className="mt-1 size-5 shrink-0 text-gold" />
-                <span>
-                  {item.venueName}
-                  <span className="mt-1 block text-base text-umber">
-                    {item.venueAddress}
-                  </span>
-                </span>
-              </li>
-            </ul>
-            <p className="mt-7 border-t border-gold/25 pt-6 font-body text-lg italic leading-relaxed text-umber">
-              {item.description}
-            </p>
+              </p>
+              <GoldDivider className="my-7" />
+              <CardLabel>{labels.where}</CardLabel>
+              <p className="mt-3 font-display text-2xl font-medium text-cocoa md:text-3xl">
+                {item.venueName}
+              </p>
+              <p className="mt-1 font-body text-base italic text-umber">
+                {item.venueAddress}
+              </p>
+              <GoldDivider className="my-7" />
+              <p className="mx-auto max-w-[26em] font-body text-lg italic leading-relaxed text-umber">
+                {item.description}
+              </p>
+            </StationeryCard>
           </Drift>
         </SlideIn>
       </div>

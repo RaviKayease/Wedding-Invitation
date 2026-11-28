@@ -89,6 +89,8 @@ export const wedding: WeddingData = {
     eyebrow: "Join us",
     title: "Wedding Celebrations",
     subtitle: "Three days of music, colour and joy in the Pink City.",
+    whenLabel: "When",
+    whereLabel: "Where",
     items: [
       {
         id: "mehndi",
@@ -182,12 +184,9 @@ export const wedding: WeddingData = {
     },
     gettingThereLabel: "Getting there",
     notes: [
-      { icon: "plane", text: "25 minutes from Jaipur International Airport" },
-      { icon: "car", text: "Valet parking at the main gate" },
-      {
-        icon: "shuttle",
-        text: "Shuttles from partner hotels every 30 minutes",
-      },
+      "25 minutes from Jaipur International Airport",
+      "Valet parking at the main gate",
+      "Shuttles from partner hotels every 30 minutes",
     ],
     hostingLabel: "Celebrations here",
   },
