@@ -46,7 +46,8 @@ type Phase = "idle" | "opening" | "done";
 const cardFace = (left: boolean): CSSProperties => ({
   backgroundColor: SAGE,
   backgroundImage: "url(/images/opening/emboss-pattern.webp), url(/images/textures/paper.webp)",
-  backgroundSize: "clamp(340px, 36vw, 520px) auto, 480px 480px",
+  // Tile width comes from --pattern (set on the door): smaller tiles on phones mean smaller, more numerous sprigs.
+  backgroundSize: "var(--pattern) auto, 480px 480px",
   backgroundPosition: left ? "0 0, 0 0" : "-50vw 0, 0 0",
   backgroundRepeat: "repeat, repeat",
   boxShadow: "inset 0 2px 0 rgb(255 255 255 / 0.22), inset 0 -3px 6px rgb(30 38 24 / 0.25)",
@@ -97,7 +98,7 @@ function Door({ side, open, label }: { side: "left" | "right"; open: boolean; la
       transition={{ duration: DOOR_SECONDS, ease: "linear", delay: 0.25 }}
     >
       {/* Front of the card */}
-      <div className="absolute inset-0 overflow-hidden backface-hidden" style={cardFace(left)}>
+      <div className="absolute inset-0 overflow-hidden backface-hidden [--pattern:180px] md:[--pattern:clamp(340px,36vw,520px)]" style={cardFace(left)}>
         {/* Where the two covers meet: a rounded card edge (lit on one side, shaded on the other) and a hairline gap */}
         {left ? (
           <>
