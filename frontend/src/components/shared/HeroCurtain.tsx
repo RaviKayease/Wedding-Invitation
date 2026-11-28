@@ -283,7 +283,8 @@ function CurtainHalf({
         //    knotted there, with two short strands hanging at the side
         const wrap = phase(t, WRAP_START, WRAP_SECONDS);
         if (wrap > 0) {
-          const tr = r * 1.4;
+          // tie pearls a touch smaller than the edge thread, so the knot reads as fine jewellery
+          const tr = r * 0.85;
           const ty = tie * h;
           const side = left ? 1 : -1;
           const edge =

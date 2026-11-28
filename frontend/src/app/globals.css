@@ -39,6 +39,14 @@
     background: var(--color-peach);
     color: var(--color-cocoa);
   }
+
+  /* No visible scrollbar (the page still scrolls with wheel, touch and keys) */
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /*
