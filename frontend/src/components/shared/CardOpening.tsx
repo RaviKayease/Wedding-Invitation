@@ -17,6 +17,7 @@ const ASSETS = [
   "/images/opening/badge.webp",
   "/images/opening/curtain.webp",
   "/images/opening/valance.webp",
+  "/images/opening/pearl.webp",
 ];
 
 /** Milliseconds after the tap. */
@@ -221,6 +222,8 @@ export function CardOpening() {
         <motion.div
           key="opening"
           className="fixed inset-0 z-[90] overflow-hidden perspective-[2600px]"
+          // Sage fill from the first frame, so the hero curtain never shows while the card textures load.
+          style={{ backgroundColor: phase === "idle" ? SAGE : "transparent" }}
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
         >
           <motion.div className="absolute inset-0 transform-3d" initial={{ opacity: 0 }} animate={{ opacity: ready ? 1 : 0 }} transition={{ duration: 0.6 }}>
