@@ -2,8 +2,6 @@
 
 import { motion, useScroll, useTransform, type Variants } from "motion/react";
 import { useRef } from "react";
-import { ArchPhoto } from "@/components/ui/ArchPhoto";
-import { Botanical } from "@/components/ui/Botanical";
 import { wedding } from "@/data/wedding";
 import { EASE_SOFT } from "@/lib/motion";
 import type { DateParts } from "@/utils/date";
@@ -27,7 +25,7 @@ const grow: Variants = {
 
 export function HeroScene({ date }: { date: DateParts }) {
   const { opened } = useIntro();
-  const { couple, hero, images, location } = wedding;
+  const { couple, hero, location } = wedding;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const textY = useTransform(scrollYProgress, [0, 1], [0, -90]);
@@ -35,12 +33,8 @@ export function HeroScene({ date }: { date: DateParts }) {
 
   return (
     <section ref={ref} id="home" className="paper relative min-h-svh overflow-hidden [--paper:#f5ecdf]">
-      {/* Watercolour branches framing the page */}
-      <Botanical name="rose" rotate={140} pivot="50% 100%" duration={8} parallax={40} className="absolute -left-36 -top-36 z-10 w-[min(58vw,400px)] md:-left-32 md:-top-40" />
-      <Botanical name="jasmine" rotate={-160} pivot="50% 100%" duration={6.5} delay={1.5} parallax={60} className="absolute -top-16 right-[38%] z-10 w-40 max-lg:hidden" />
-      <Botanical name="olive" rotate={-28} flip pivot="50% 100%" duration={9} delay={3} parallax={-50} className="absolute -bottom-24 -right-24 z-10 w-[min(55vw,420px)]" />
-
-      <div className="relative mx-auto grid min-h-svh max-w-[1400px] items-center gap-12 px-[max(1.75rem,12.5vw)] pb-20 pt-[clamp(110px,17vh,180px)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:pb-12">
+      {/* Only the invitation text, centred on the stage between the curtains */}
+      <div className="relative flex min-h-svh items-center justify-center px-[max(2.75rem,12vw)] pb-20 lg:px-[22vw] pt-[clamp(110px,17vh,180px)] lg:pb-16">
         <motion.div style={{ y: textY }} className="relative z-20 text-center">
           <motion.div initial="hidden" animate={state} variants={content}>
             <motion.p variants={rise} className="font-caps text-xs uppercase tracking-[0.35em] text-umber md:text-sm">
@@ -70,14 +64,6 @@ export function HeroScene({ date }: { date: DateParts }) {
             </motion.div>
           </motion.div>
         </motion.div>
-
-        <ArchPhoto
-          image={images.hero}
-          show={opened}
-          delay={3.6}
-          sizes="(min-width: 1024px) 38vw, 85vw"
-          className="relative z-0 mx-auto h-[62svh] w-[min(84vw,440px)] lg:h-[78svh] lg:w-[min(36vw,540px)]"
-        />
       </div>
 
       <motion.a
