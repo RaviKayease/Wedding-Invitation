@@ -33,8 +33,20 @@ export function MusicToggle() {
               key={index}
               className="block w-[3px] origin-bottom rounded-full bg-cocoa"
               style={{ height: 15 }}
-              animate={musicOn ? { scaleY: [height * 0.4, height, height * 0.3, height] } : { scaleY: 0.2 }}
-              transition={musicOn ? { duration: 1.1 + index * 0.15, repeat: Infinity, ease: "easeInOut" } : { duration: 0.3 }}
+              animate={
+                musicOn
+                  ? { scaleY: [height * 0.4, height, height * 0.3, height] }
+                  : { scaleY: 0.2 }
+              }
+              transition={
+                musicOn
+                  ? {
+                      duration: 1.1 + index * 0.15,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }
+                  : { duration: 0.3 }
+              }
             />
           ))}
         </motion.button>

@@ -58,11 +58,6 @@ export interface Credit {
 
 export type SectionId = "home" | "countdown" | "events" | "venue" | "closing";
 
-export interface NavItem {
-  id: SectionId;
-  label: string;
-}
-
 export interface WeddingData {
   site: {
     /** Final website address. Used for link previews on WhatsApp and social apps. */
@@ -102,7 +97,6 @@ export interface WeddingData {
     /** Text on the badge in the middle of the doors. */
     tapLabel: string;
     openLabel: string;
-    skipLabel: string;
   };
   hero: {
     preface: string;
@@ -121,11 +115,6 @@ export interface WeddingData {
     eyebrow: string;
     title: string;
     subtitle: string;
-    /** Heading over the calendar buttons in each ceremony. */
-    calendarLabel: string;
-    googleCalendarLabel: string;
-    icsLabel: string;
-    directionsLabel: string;
     items: WeddingEvent[];
   };
   venue: {
@@ -135,8 +124,6 @@ export interface WeddingData {
     notes: VenueNote[];
     /** Heading over the list of ceremonies held at this venue. */
     hostingLabel: string;
-    directionsLabel: string;
-    mapTitle: string;
   };
   closing: {
     title: string;
@@ -145,5 +132,4 @@ export interface WeddingData {
     creditsLabel: string;
   };
   credits: Credit[];
-  navigation: NavItem[];
 }

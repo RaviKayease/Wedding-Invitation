@@ -71,7 +71,6 @@ export const wedding: WeddingData = {
   opening: {
     tapLabel: "Tap to open",
     openLabel: "Open the invitation",
-    skipLabel: "Skip",
   },
 
   hero: {
@@ -96,10 +95,6 @@ export const wedding: WeddingData = {
     eyebrow: "Join us",
     title: "Wedding Celebrations",
     subtitle: "Three days of music, colour and joy in the Pink City.",
-    calendarLabel: "Add to calendar",
-    googleCalendarLabel: "Google Calendar",
-    icsLabel: "Apple / Outlook",
-    directionsLabel: "Directions",
     items: [
       {
         id: "mehndi",
@@ -201,8 +196,6 @@ export const wedding: WeddingData = {
       },
     ],
     hostingLabel: "Celebrations here",
-    directionsLabel: "Get directions",
-    mapTitle: "Map showing the wedding venue",
   },
 
   closing: {
@@ -249,12 +242,5 @@ export const wedding: WeddingData = {
       license: "CC BY-SA 3.0",
       url: "https://commons.wikimedia.org/wiki/File:Sitar_sample_yaman.ogg",
     },
-  ],
-
-  navigation: [
-    { id: "home", label: "Home" },
-    { id: "countdown", label: "Countdown" },
-    { id: "events", label: "Celebrations" },
-    { id: "venue", label: "Venue" },
   ],
 };

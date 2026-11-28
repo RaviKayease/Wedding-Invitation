@@ -45,7 +45,10 @@ export function Botanical({
 }: BotanicalProps) {
   const ref = useRef<HTMLDivElement>(null);
   const image = wedding.images.florals[name];
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
   const y = useTransform(scrollYProgress, [0, 1], [parallax, -parallax]);
 
   const swayStyle = {
@@ -60,7 +63,10 @@ export function Botanical({
     <motion.div
       ref={ref}
       aria-hidden="true"
-      className={cx("pointer-events-none select-none will-change-transform", className)}
+      className={cx(
+        "pointer-events-none select-none will-change-transform",
+        className,
+      )}
       style={{ y }}
       initial={{ opacity: 0, scale: 0.94 }}
       whileInView={{ opacity: 1, scale: 1 }}

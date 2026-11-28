@@ -31,10 +31,25 @@ function split(ms: number) {
 }
 
 /** Embossed cream card whose number rolls softly when it changes. */
-function Unit({ value, label }: { value: number | null; label: string }) {
+function Unit({
+  value,
+  label,
+  index,
+}: {
+  value: number | null;
+  label: string;
+  index: number;
+}) {
   const text = value === null ? "--" : String(value).padStart(2, "0");
   return (
-    <div className="paper flex w-[clamp(68px,19vw,170px)] flex-col items-center rounded-[1.4rem] px-2 pb-5 pt-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.75),inset_0_-3px_6px_rgb(75_58_46/0.07),0_18px_36px_-22px_rgb(75_58_46/0.5)] [--paper:#f8f1e6] md:pb-7 md:pt-8">
+    <motion.div
+      // the cards rise in one after another as the countdown scrolls into view
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 1, ease: EASE_SOFT, delay: index * 0.14 }}
+      className="paper flex w-[clamp(68px,19vw,170px)] flex-col items-center rounded-[1.4rem] px-2 pb-5 pt-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.75),inset_0_-3px_6px_rgb(75_58_46/0.07),0_18px_36px_-22px_rgb(75_58_46/0.5)] [--paper:#f8f1e6] md:pb-7 md:pt-8"
+    >
       <div className="relative h-[1.05em] overflow-hidden font-display text-[clamp(2.2rem,6.2vw,5.2rem)] font-medium leading-none tabular-nums text-cocoa">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
@@ -53,7 +68,7 @@ function Unit({ value, label }: { value: number | null; label: string }) {
       <span className="mt-3 font-caps text-[0.62rem] uppercase tracking-[0.28em] text-umber md:text-xs">
         {label}
       </span>
-    </div>
+    </motion.div>
   );
 }
 
@@ -88,10 +103,10 @@ export function CountdownClock({
       role="timer"
       aria-live="off"
     >
-      <Unit value={left?.days ?? null} label={units.days} />
-      <Unit value={left?.hours ?? null} label={units.hours} />
-      <Unit value={left?.minutes ?? null} label={units.minutes} />
-      <Unit value={left?.seconds ?? null} label={units.seconds} />
+      <Unit index={0} value={left?.days ?? null} label={units.days} />
+      <Unit index={1} value={left?.hours ?? null} label={units.hours} />
+      <Unit index={2} value={left?.minutes ?? null} label={units.minutes} />
+      <Unit index={3} value={left?.seconds ?? null} label={units.seconds} />
     </div>
   );
 }

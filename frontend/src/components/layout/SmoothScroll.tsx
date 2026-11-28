@@ -19,7 +19,10 @@ function PauseWhileSealed() {
 /** Smooth, weighted scrolling for the whole page. Anchor links glide to their section. */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   return (
-    <ReactLenis root options={{ lerp: 0.12, wheelMultiplier: 1, anchors: true }}>
+    <ReactLenis
+      root
+      options={{ lerp: 0.12, wheelMultiplier: 1, anchors: true }}
+    >
       <PauseWhileSealed />
       {children}
     </ReactLenis>

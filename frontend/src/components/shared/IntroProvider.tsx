@@ -1,7 +1,16 @@
 "use client";
 
 import { MotionConfig } from "motion/react";
-import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { wedding } from "@/data/wedding";
 
 interface IntroState {

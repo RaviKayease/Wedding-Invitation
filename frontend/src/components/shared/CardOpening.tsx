@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { wedding } from "@/data/wedding";
 import { useIntro } from "./IntroProvider";
 
@@ -35,7 +35,7 @@ const DOOR_ANGLES = Array.from({ length: DOOR_STEPS + 1 }, (_, i) => {
   const p = i / DOOR_STEPS;
   const eased = -(Math.cos(Math.PI * p) - 1) / 2;
   const width = Math.min(1, Math.max(0, 1 - eased));
-  return Math.round((Math.acos(width) * 180) / Math.PI * 100) / 100;
+  return Math.round(((Math.acos(width) * 180) / Math.PI) * 100) / 100;
 }).concat(96);
 const SAGE = "#8e9a7b";
 /** Card thickness. */
@@ -46,12 +46,14 @@ type Phase = "idle" | "opening" | "done";
 /** Sage card face: pressed olive sprays in a staggered (half-drop) pattern that runs across both doors. */
 const cardFace = (left: boolean): CSSProperties => ({
   backgroundColor: SAGE,
-  backgroundImage: "url(/images/opening/emboss-pattern.webp), url(/images/textures/paper.webp)",
+  backgroundImage:
+    "url(/images/opening/emboss-pattern.webp), url(/images/textures/paper.webp)",
   // Tile width comes from --pattern (set on the door): smaller tiles on phones mean smaller, more numerous sprigs.
   backgroundSize: "var(--pattern) auto, 480px 480px",
   backgroundPosition: left ? "0 0, 0 0" : "-50vw 0, 0 0",
   backgroundRepeat: "repeat, repeat",
-  boxShadow: "inset 0 2px 0 rgb(255 255 255 / 0.22), inset 0 -3px 6px rgb(30 38 24 / 0.25)",
+  boxShadow:
+    "inset 0 2px 0 rgb(255 255 255 / 0.22), inset 0 -3px 6px rgb(30 38 24 / 0.25)",
 });
 
 /** Cut edge of thick card stock: a cream core with soft shading. */
@@ -65,7 +67,10 @@ const CARD_EDGE: CSSProperties = {
 function Badge({ label }: { label: string }) {
   return (
     <span className="relative block size-full [filter:drop-shadow(0_1px_1px_rgb(24_31_19/0.35))_drop-shadow(0_6px_10px_rgb(24_31_19/0.22))]">
-      <span className="absolute inset-0 bg-contain bg-no-repeat" style={{ backgroundImage: "url(/images/opening/badge.webp)" }} />
+      <span
+        className="absolute inset-0 bg-contain bg-no-repeat"
+        style={{ backgroundImage: "url(/images/opening/badge.webp)" }}
+      />
       {/* Same paper grain as the card, clipped to the badge, so it reads as a real paper seal */}
       <span
         aria-hidden="true"
@@ -88,7 +93,15 @@ function Badge({ label }: { label: string }) {
   );
 }
 
-function Door({ side, open, label }: { side: "left" | "right"; open: boolean; label: string }) {
+function Door({
+  side,
+  open,
+  label,
+}: {
+  side: "left" | "right";
+  open: boolean;
+  label: string;
+}) {
   const left = side === "left";
   const seam = left ? "right" : "left";
   return (
@@ -99,7 +112,10 @@ function Door({ side, open, label }: { side: "left" | "right"; open: boolean; la
       transition={{ duration: DOOR_SECONDS, ease: "linear", delay: 0.25 }}
     >
       {/* Front of the card */}
-      <div className="absolute inset-0 overflow-hidden backface-hidden [--pattern:180px] md:[--pattern:clamp(340px,36vw,520px)]" style={cardFace(left)}>
+      <div
+        className="absolute inset-0 overflow-hidden backface-hidden [--pattern:180px] md:[--pattern:clamp(340px,36vw,520px)]"
+        style={cardFace(left)}
+      >
         {/* Where the two covers meet: a rounded card edge (lit on one side, shaded on the other) and a hairline gap */}
         {left ? (
           <>
@@ -115,7 +131,13 @@ function Door({ side, open, label }: { side: "left" | "right"; open: boolean; la
           </>
         )}
         {/* Half of the badge; the other half is on the other door */}
-        <div className="absolute top-1/2 aspect-[756/1002] w-[clamp(140px,19vw,190px)]" style={{ [seam]: 0, transform: `translate(${left ? "50%" : "-50%"}, -50%)` }}>
+        <div
+          className="absolute top-1/2 aspect-[756/1002] w-[clamp(140px,19vw,190px)]"
+          style={{
+            [seam]: 0,
+            transform: `translate(${left ? "50%" : "-50%"}, -50%)`,
+          }}
+        >
           <Badge label={label} />
         </div>
         {/* Light falls off as the cover turns */}
@@ -140,8 +162,18 @@ function Door({ side, open, label }: { side: "left" | "right"; open: boolean; la
       />
 
       {/* Inside of the card, set back by the card thickness */}
-      <div className="absolute inset-0 backface-hidden" style={{ transform: `rotateY(180deg) translateZ(${EDGE})`, backgroundColor: "#efe6d6", backgroundImage: "url(/images/textures/paper.webp)", backgroundSize: "480px 480px" }}>
-        <div className={`absolute inset-y-0 ${left ? "left-0 bg-linear-to-r" : "right-0 bg-linear-to-l"} w-1/3 from-[rgb(75_58_46/0.2)] to-transparent`} />
+      <div
+        className="absolute inset-0 backface-hidden"
+        style={{
+          transform: `rotateY(180deg) translateZ(${EDGE})`,
+          backgroundColor: "#efe6d6",
+          backgroundImage: "url(/images/textures/paper.webp)",
+          backgroundSize: "480px 480px",
+        }}
+      >
+        <div
+          className={`absolute inset-y-0 ${left ? "left-0 bg-linear-to-r" : "right-0 bg-linear-to-l"} w-1/3 from-[rgb(75_58_46/0.2)] to-transparent`}
+        />
       </div>
     </motion.div>
   );
@@ -178,7 +210,8 @@ export function CardOpening() {
 
   // Always start at the top, and keep the page still until the doors are gone.
   useEffect(() => {
-    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    if ("scrollRestoration" in window.history)
+      window.history.scrollRestoration = "manual";
   }, []);
 
   useEffect(() => {
@@ -207,15 +240,6 @@ export function CardOpening() {
     );
   }
 
-  function skip(event: MouseEvent<HTMLButtonElement>) {
-    event.stopPropagation();
-    timers.current.forEach((id) => window.clearTimeout(id));
-    window.scrollTo({ top: 0, behavior: "instant" });
-    if (phase === "idle") startMusic();
-    open();
-    setPhase("done");
-  }
-
   return (
     <AnimatePresence>
       {sealed && (
@@ -226,7 +250,12 @@ export function CardOpening() {
           style={{ backgroundColor: phase === "idle" ? SAGE : "transparent" }}
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
         >
-          <motion.div className="absolute inset-0 transform-3d" initial={{ opacity: 0 }} animate={{ opacity: ready ? 1 : 0 }} transition={{ duration: 0.6 }}>
+          <motion.div
+            className="absolute inset-0 transform-3d"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: ready ? 1 : 0 }}
+            transition={{ duration: 0.6 }}
+          >
             <Door side="left" open={isOpening} label={opening.tapLabel} />
             <Door side="right" open={isOpening} label={opening.tapLabel} />
           </motion.div>
@@ -238,15 +267,6 @@ export function CardOpening() {
             aria-label={opening.openLabel}
             className="absolute inset-0 z-20 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-8 focus-visible:outline-paper"
           />
-          <motion.button
-            type="button"
-            onClick={skip}
-            className="absolute right-4 top-4 z-30 rounded-full border border-paper/40 bg-[rgb(52_64_44/0.25)] px-4 py-1.5 font-caps text-[0.68rem] uppercase tracking-[0.25em] text-paper backdrop-blur-sm transition-colors hover:bg-[rgb(52_64_44/0.4)] md:right-6 md:top-6"
-            animate={{ opacity: isOpening ? 0 : 1 }}
-            transition={{ duration: 0.3 }}
-          >
-            {opening.skipLabel}
-          </motion.button>
         </motion.div>
       )}
     </AnimatePresence>

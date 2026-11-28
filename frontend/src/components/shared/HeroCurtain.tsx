@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EASE_SOFT } from "@/lib/motion";
 import { useIntro } from "./IntroProvider";
 
 /*
- * Cream satin curtain over the hero, with a single pearl thread down each edge and pearl-hemmed swags above.
+ * Cream satin curtains framing the whole invitation, with a single pearl thread down each edge and pearl-hemmed swags above.
  *
  * When the invitation opens:
  *   1. Slide - both halves slide open with a straight edge and come to rest.
@@ -38,6 +38,12 @@ const DRAPE = {
   narrow: { slide: 0.24, top: 0.22, tie: 0.12, floor: 0.17 },
 };
 type Drape = (typeof DRAPE)["wide"];
+/** Slimmer drape once the guest scrolls past the hero, so the curtains frame the page without covering it. */
+const TIGHT = {
+  wide: { top: 0.16, tie: 0.075, floor: 0.12 },
+  narrow: { top: 0.12, tie: 0.06, floor: 0.09 },
+};
+const TIGHT_SECONDS = 0.9;
 
 // Timeline, in seconds after the invitation opens.
 const SLIDE_DELAY = 0.5;
@@ -52,8 +58,12 @@ const DROP_START = GATHER_START + 0.9;
 const DROP_SECONDS = 0.7;
 const ALL_DONE = GATHER_START + GATHER_FOLLOW + GATHER_SECONDS + 0.1;
 
-/** Share of the half a slice keeps once tied. `y` and `tie` are fractions of the hero height. */
-function tiedCover(y: number, tie: number, d: Drape) {
+/** Share of the half a slice keeps once tied. `y` and `tie` are fractions of the screen height. */
+function tiedCover(
+  y: number,
+  tie: number,
+  d: Pick<Drape, "top" | "tie" | "floor">,
+) {
   if (y < tie) return d.tie + (d.top - d.tie) * ((tie - y) / tie) ** 1.6;
   return d.tie + (d.floor - d.tie) * ((y - tie) / (1 - tie)) ** 1.5;
 }
@@ -87,12 +97,30 @@ function loadImage(src: string) {
 function CurtainHalf({
   side,
   pulled,
+  tight,
 }: {
   side: "left" | "right";
   pulled: boolean;
+  /** Gathered tighter while the guest reads the rest of the invitation. */
+  tight: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const startRef = useRef<number | null>(null);
+  /** Current blend toward the tight drape (0-1), animated from `from` to `to` starting at `at`. */
+  const tightRef = useRef({ from: 0, to: 0, at: 0 });
+  const kickRef = useRef<() => void>(() => {});
+
+  // Ease toward (or away from) the tight drape whenever the guest crosses the end of the hero.
+  useEffect(() => {
+    const now = performance.now();
+    const state = tightRef.current;
+    const current =
+      state.from +
+      (state.to - state.from) *
+        gatherEase(phase((now - state.at) / 1000, 0, TIGHT_SECONDS));
+    tightRef.current = { from: current, to: tight ? 1 : 0, at: now };
+    kickRef.current();
+  }, [tight]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -188,6 +216,16 @@ function CurtainHalf({
           ? 3.2
           : Math.min(6, Math.max(4, window.innerWidth * 0.0032))) * dpr;
 
+      const slim =
+        canvas.clientWidth < NARROW_HALF_PX ? TIGHT.narrow : TIGHT.wide;
+      const tightState = tightRef.current;
+      const tightPhase = reduce
+        ? 1
+        : phase((now - tightState.at) / 1000, 0, TIGHT_SECONDS);
+      const tightness =
+        tightState.from +
+        (tightState.to - tightState.from) * gatherEase(tightPhase);
+
       const slid =
         1 - slideEase(phase(t, SLIDE_DELAY, SLIDE_SECONDS)) * (1 - drape.slide);
       const edgeAt: number[] = [];
@@ -203,7 +241,9 @@ function CurtainHalf({
             GATHER_SECONDS,
           ),
         );
-        const cover = slid + (tiedCover(mid, tie, drape) - slid) * gather;
+        const tied = slid + (tiedCover(mid, tie, drape) - slid) * gather;
+        const cover =
+          tied + (tiedCover(mid, tie, slim) - tied) * tightness * gather;
         const width = w * cover;
         const edge = left ? width : w - width;
         edgeAt[k] = edge;
@@ -308,7 +348,7 @@ function CurtainHalf({
         }
       }
 
-      if (start !== null && t < ALL_DONE + DROP_SECONDS)
+      if ((start !== null && t < ALL_DONE + DROP_SECONDS) || tightPhase < 1)
         frame = requestAnimationFrame(draw);
     };
 
@@ -316,6 +356,10 @@ function CurtainHalf({
       cancelAnimationFrame(frame);
       build();
       draw(performance.now());
+    };
+    kickRef.current = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(draw);
     };
 
     fabric.onload = redraw;
@@ -339,16 +383,49 @@ function CurtainHalf({
   );
 }
 
+/** How far down the page (in screen heights) the curtains start gathering tighter. */
+const TIGHTEN_AFTER = 0.55;
+
+/**
+ * The curtains stay fixed on screen for the whole invitation, like a stage frame.
+ * Past the hero they gather tighter and the swags rise to a slim band, so every section stays readable.
+ */
 export function HeroCurtain() {
   const { opened } = useIntro();
+  const [tight, setTight] = useState(false);
+  const [settled, setSettled] = useState(false);
+
+  useEffect(() => {
+    const check = () =>
+      setTight(window.scrollY > window.innerHeight * TIGHTEN_AFTER);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
+  // After the opening, later changes (scrolling in and out of the hero) start straight away.
+  useEffect(() => {
+    if (!opened) return;
+    const id = window.setTimeout(
+      () => setSettled(true),
+      (SLIDE_DELAY + SLIDE_SECONDS + 1.5) * 1000,
+    );
+    return () => window.clearTimeout(id);
+  }, [opened]);
+
+  const valanceY = !opened ? "-115%" : tight ? "-52%" : "0%";
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
     >
-      <CurtainHalf side="left" pulled={opened} />
-      <CurtainHalf side="right" pulled={opened} />
+      <CurtainHalf side="left" pulled={opened} tight={opened && tight} />
+      <CurtainHalf side="right" pulled={opened} tight={opened && tight} />
       {/* Pearl-hemmed swags; they drop in smoothly once the curtains are sliding */}
       <motion.div
         className="absolute inset-x-0 top-0 h-[clamp(80px,14vh,150px)] drop-shadow-[0_10px_10px_rgb(75_58_46/0.2)]"
@@ -358,13 +435,13 @@ export function HeroCurtain() {
           backgroundRepeat: "repeat-x",
         }}
         initial={{ y: "-115%" }}
-        animate={{ y: opened ? "0%" : "-115%" }}
+        animate={{ y: valanceY }}
         transition={
           opened
             ? {
-                duration: 1.4,
+                duration: settled ? 0.9 : 1.4,
                 ease: EASE_SOFT,
-                delay: SLIDE_DELAY + SLIDE_SECONDS * 0.5,
+                delay: settled ? 0 : SLIDE_DELAY + SLIDE_SECONDS * 0.5,
               }
             : { duration: 0.3, ease: EASE_SOFT }
         }

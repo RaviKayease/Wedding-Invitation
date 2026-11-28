@@ -29,15 +29,35 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
 }
 
 /** Reveals each RevealItem inside it one after another. */
-export function RevealGroup({ children, className, stagger = 0.12 }: { children: ReactNode; className?: string; stagger?: number }) {
+export function RevealGroup({
+  children,
+  className,
+  stagger = 0.12,
+}: {
+  children: ReactNode;
+  className?: string;
+  stagger?: number;
+}) {
   return (
-    <motion.div className={className} initial="hidden" whileInView="show" viewport={viewport} variants={staggerContainer(stagger)}>
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={viewport}
+      variants={staggerContainer(stagger)}
+    >
       {children}
     </motion.div>
   );
 }
 
-export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
+export function RevealItem({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <motion.div className={className} variants={fadeUp}>
       {children}
