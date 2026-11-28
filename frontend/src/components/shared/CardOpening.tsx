@@ -59,12 +59,27 @@ const CARD_EDGE: CSSProperties = {
   backgroundSize: "100% 100%, 480px 480px",
 };
 
-/** Thick scalloped medallion. Each door holds one half, so it splits down the seam. */
+/** Die-cut scalloped cartouche of thick card stock (cut edge, scroll border, printed fleurs). Each door holds one half, so it splits down the seam. */
 function Badge({ label }: { label: string }) {
   return (
-    <span className="relative block size-full drop-shadow-[0_14px_16px_rgb(30_38_24/0.5)]">
+    <span className="relative block size-full [filter:drop-shadow(0_1px_1px_rgb(24_31_19/0.35))_drop-shadow(0_6px_10px_rgb(24_31_19/0.22))]">
       <span className="absolute inset-0 bg-contain bg-no-repeat" style={{ backgroundImage: "url(/images/opening/badge.webp)" }} />
-      <span className="absolute inset-[27%] flex items-center justify-center text-center font-caps text-[clamp(0.78rem,2.4vw,1.05rem)] uppercase leading-snug tracking-[0.26em] text-umber [text-shadow:0_1px_0_rgb(255_255_255/0.9),0_-1px_0_rgb(75_58_46/0.22)]">
+      {/* Same paper grain as the card, clipped to the badge, so it reads as a real paper seal */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 opacity-40"
+        style={{
+          backgroundImage: "url(/images/textures/paper.webp)",
+          backgroundSize: "240px 240px",
+          maskImage: "url(/images/opening/badge.webp)",
+          maskSize: "contain",
+          maskRepeat: "no-repeat",
+          WebkitMaskImage: "url(/images/opening/badge.webp)",
+          WebkitMaskSize: "contain",
+          WebkitMaskRepeat: "no-repeat",
+        }}
+      />
+      <span className="absolute inset-x-[20%] bottom-[43.5%] top-[41.5%] flex items-center justify-center whitespace-nowrap text-center font-caps text-[clamp(0.74rem,1.75vw,0.92rem)] uppercase leading-none tracking-[0.12em] text-umber/85 [text-shadow:0_1px_0_rgb(255_255_255/0.9),0_-1px_0_rgb(75_58_46/0.22)]">
         {label}
       </span>
     </span>
@@ -98,14 +113,8 @@ function Door({ side, open, label }: { side: "left" | "right"; open: boolean; la
           </>
         )}
         {/* Half of the badge; the other half is on the other door */}
-        <div className="absolute top-1/2 size-[clamp(160px,32vw,230px)]" style={{ [seam]: 0, transform: `translate(${left ? "50%" : "-50%"}, -50%)` }}>
-          <motion.div
-            className="size-full"
-            animate={open ? { scale: 1 } : { scale: [1, 1.035, 1] }}
-            transition={open ? { duration: 0.4 } : { duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Badge label={label} />
-          </motion.div>
+        <div className="absolute top-1/2 aspect-[756/990] w-[clamp(170px,24vw,240px)]" style={{ [seam]: 0, transform: `translate(${left ? "50%" : "-50%"}, -50%)` }}>
+          <Badge label={label} />
         </div>
         {/* Light falls off as the cover turns */}
         <motion.div
