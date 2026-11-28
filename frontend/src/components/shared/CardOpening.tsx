@@ -250,15 +250,11 @@ export function CardOpening() {
           style={{ backgroundColor: phase === "idle" ? SAGE : "transparent" }}
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
         >
-          <motion.div
-            className="absolute inset-0 transform-3d"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: ready ? 1 : 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          {/* The card is drawn from the very first frame (its textures are preloaded in the page head) */}
+          <div className="absolute inset-0 transform-3d">
             <Door side="left" open={isOpening} label={opening.tapLabel} />
             <Door side="right" open={isOpening} label={opening.tapLabel} />
-          </motion.div>
+          </div>
 
           <button
             type="button"

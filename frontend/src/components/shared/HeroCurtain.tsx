@@ -213,8 +213,8 @@ function CurtainHalf({
         canvas.clientWidth < NARROW_HALF_PX ? DRAPE.narrow : DRAPE.wide;
       const r =
         (canvas.clientWidth < NARROW_HALF_PX
-          ? 3.2
-          : Math.min(6, Math.max(4, window.innerWidth * 0.0032))) * dpr;
+          ? 2.4
+          : Math.min(4.2, Math.max(3, window.innerWidth * 0.0023))) * dpr;
 
       const slim =
         canvas.clientWidth < NARROW_HALF_PX ? TIGHT.narrow : TIGHT.wide;
