@@ -50,7 +50,7 @@ export function Ceremony({
       id={item.id}
       aria-labelledby={`${item.id}-title`}
       // extra room at the bottom on phones so the flower sits fully inside the section
-      className="paper relative overflow-hidden px-6 pb-48 pt-24 md:px-12 md:py-32"
+      className="paper relative overflow-hidden px-[max(2.25rem,9vw)] pb-48 pt-24 md:py-32"
       style={{ "--paper": PAPER } as CSSProperties}
     >
       <DeckleEdge color={PAPER} seed={index + 6} />
@@ -123,24 +123,24 @@ export function Ceremony({
         <SlideIn from={flip ? "left" : "right"} delay={0.15}>
           <Drift y={50}>
             {/* printed insert: when, where, and a line about the evening */}
-            <StationeryCard className="px-10 py-12 md:px-14 md:py-14">
+            <StationeryCard className="mx-auto max-w-[480px] px-7 py-9 md:px-10 md:py-10">
               <CardLabel>{labels.when}</CardLabel>
-              <p className="mt-3 font-display text-2xl font-medium text-cocoa md:text-3xl">
+              <p className="mt-2 font-display text-xl font-medium text-cocoa md:text-2xl">
                 {item.dateLabel}
               </p>
-              <p className="mt-1 font-body text-lg italic text-umber">
+              <p className="mt-1 font-body text-base italic text-umber md:text-lg">
                 {item.timeLabel}
               </p>
-              <GoldDivider className="my-7" />
+              <GoldDivider className="my-5" />
               <CardLabel>{labels.where}</CardLabel>
-              <p className="mt-3 font-display text-2xl font-medium text-cocoa md:text-3xl">
+              <p className="mt-2 font-display text-xl font-medium text-cocoa md:text-2xl">
                 {item.venueName}
               </p>
-              <p className="mt-1 font-body text-base italic text-umber">
+              <p className="mt-1 font-body text-sm italic text-umber md:text-base">
                 {item.venueAddress}
               </p>
-              <GoldDivider className="my-7" />
-              <p className="mx-auto max-w-[26em] font-body text-lg italic leading-relaxed text-umber">
+              <GoldDivider className="my-5" />
+              <p className="mx-auto max-w-[24em] font-body text-base italic leading-relaxed text-umber md:text-lg">
                 {item.description}
               </p>
             </StationeryCard>

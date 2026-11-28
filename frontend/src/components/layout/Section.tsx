@@ -34,7 +34,10 @@ export function Section({
   return (
     <section
       id={id}
-      className={cx("paper relative px-6 py-24 md:px-12 md:py-32", className)}
+      className={cx(
+        "paper relative px-[max(2.25rem,9vw)] py-24 md:py-32",
+        className,
+      )}
       style={{ "--paper": color } as CSSProperties}
     >
       {edge ? <DeckleEdge color={color} seed={seed} /> : null}
