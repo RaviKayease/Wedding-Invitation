@@ -122,7 +122,6 @@ export const wedding: WeddingData = {
         description:
           "Turmeric, flowers and a long brunch with family and friends.",
         wash: "#e9c983",
-        flower: "jasmine",
       },
       {
         id: "sangeet",
@@ -138,7 +137,6 @@ export const wedding: WeddingData = {
         description:
           "An evening of performances, live music and dancing under the stars.",
         wash: "#aebbd0",
-        flower: "olive",
       },
       {
         id: "wedding",
@@ -170,7 +168,6 @@ export const wedding: WeddingData = {
         description:
           "Dinner, toasts and dancing to close the celebrations in style.",
         wash: "#dfd2bb",
-        flower: "jasmine",
       },
     ],
   },

@@ -134,6 +134,20 @@ export function Closing() {
         />
       </Drift>
 
+      {/*
+        The white rose rising from the bottom-left corner, its stem hidden off-screen. It sits behind the card,
+        so it never covers any text.
+      */}
+      <Botanical
+        name="rose"
+        rotate={28}
+        pivot="50% 100%"
+        duration={9}
+        delay={1.5}
+        parallax={20}
+        className="absolute -bottom-[7%] -left-[16%] z-0 w-[54vw] md:-left-[5%] md:w-[min(24vw,330px)]"
+      />
+
       {/* satin ribbon pinned to the right edge, its start hidden under the right curtain */}
       <Ribbon className="bottom-[4%] right-0 w-[30vw] lg:bottom-auto lg:top-[10%] lg:w-[min(22vw,320px)]" />
 
@@ -176,25 +190,6 @@ export function Closing() {
             delay={0.9}
           />
         </motion.div>
-
-        {/* small blossoms upper left, white rose lower left */}
-        <Botanical
-          name="jasmine"
-          rotate={-28}
-          pivot="50% 100%"
-          duration={8}
-          parallax={20}
-          className="absolute -left-[16%] -top-[46%] z-20 w-[34%] lg:-left-[52%] lg:-top-[26%] lg:w-[38%]"
-        />
-        <Botanical
-          name="rose"
-          rotate={-12}
-          pivot="50% 100%"
-          duration={9}
-          delay={1.5}
-          parallax={20}
-          className="absolute -bottom-[44%] -left-[10%] z-20 w-[46%] lg:-bottom-[24%] lg:-left-[42%] lg:w-[50%]"
-        />
 
         {/* two loose seals on the right */}
         <Seal

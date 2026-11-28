@@ -17,7 +17,7 @@ export interface CeremonyData {
   tagline: string;
   description: string;
   wash: string;
-  flower: FloralName;
+  flower?: FloralName;
   venueName: string;
   venueAddress: string;
   shortDate: string;
@@ -49,8 +49,12 @@ export function Ceremony({
     <section
       id={item.id}
       aria-labelledby={`${item.id}-title`}
-      // extra room at the bottom on phones so the flower sits fully inside the section
-      className="paper relative overflow-hidden px-[max(2.25rem,9vw)] pb-48 pt-24 md:py-32"
+
+      className={cx(
+        "paper relative overflow-hidden px-[max(2.25rem,9vw)] pt-24 md:pt-32",
+        // room below the text for the branch, when this ceremony has one
+        item.flower ? "pb-48 md:pb-60" : "pb-24 md:pb-32",
+      )}
       style={{ "--paper": PAPER } as CSSProperties}
     >
       <DeckleEdge color={PAPER} seed={index + 6} />
@@ -65,19 +69,28 @@ export function Ceremony({
           background: `radial-gradient(var(--wash-size) at var(--wash-x) var(--wash-y), ${tint}, transparent 72%)`,
         }}
       />
-      <Botanical
-        name={item.flower}
-        rotate={flip ? -16 : 16}
-        flip={flip}
-        pivot="50% 100%"
-        duration={7 + index}
-        delay={index * 0.7}
-        parallax={40}
-        className={cx(
-          "absolute bottom-4 w-[34vw] md:-bottom-16 md:w-[min(26vw,340px)]",
-          flip ? "left-[5vw]" : "right-[5vw]",
-        )}
-      />
+      {/*
+        An optional branch growing out from behind the curtain on the side opposite the card. It lies almost flat,
+        its stem's end tucked just behind the curtain's edge (the scrolled curtain covers about 6vw at the bottom),
+        so the whole branch shows. It sits in the space below the name and card, never over text.
+      */}
+      {item.flower ? (
+        <Botanical
+          name={item.flower}
+          rotate={flip ? -78 : 78}
+          flip={flip}
+          pivot="50% 100%"
+          duration={7 + index}
+          delay={index * 0.7}
+          parallax={8}
+          className={cx(
+            "absolute bottom-[2%] w-[36vw] md:w-[12.5vw]",
+            flip
+              ? "right-[10.7vw] md:right-[6.4vw]"
+              : "left-[10.7vw] md:left-[6.4vw]",
+          )}
+        />
+      ) : null}
 
       <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <SlideIn

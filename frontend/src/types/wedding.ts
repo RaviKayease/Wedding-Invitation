@@ -37,8 +37,8 @@ export interface WeddingEvent {
   description: string;
   /** Soft colour of this ceremony's section, any CSS colour, for example "#e7c27d". */
   wash: string;
-  /** Which watercolour flower decorates the section. */
-  flower: FloralName;
+  /** Optional watercolour branch reaching into the section from behind the curtain. Leave out for none. */
+  flower?: FloralName;
 }
 
 /** Credit line for a photo, painting or music track. */
