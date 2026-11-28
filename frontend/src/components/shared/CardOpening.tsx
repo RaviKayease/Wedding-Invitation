@@ -79,7 +79,7 @@ function Badge({ label }: { label: string }) {
           WebkitMaskRepeat: "no-repeat",
         }}
       />
-      <span className="absolute inset-x-[20%] bottom-[43.5%] top-[41.5%] flex items-center justify-center whitespace-nowrap text-center font-caps text-[clamp(0.74rem,1.75vw,0.92rem)] uppercase leading-none tracking-[0.12em] text-umber/85 [text-shadow:0_1px_0_rgb(255_255_255/0.9),0_-1px_0_rgb(75_58_46/0.22)]">
+      <span className="absolute inset-x-[20%] bottom-[43.5%] top-[41.5%] flex items-center justify-center whitespace-nowrap text-center font-caps text-[clamp(0.62rem,1.4vw,0.74rem)] uppercase leading-none tracking-[0.12em] text-umber/85 [text-shadow:0_1px_0_rgb(255_255_255/0.9),0_-1px_0_rgb(75_58_46/0.22)]">
         {label}
       </span>
     </span>
@@ -113,7 +113,7 @@ function Door({ side, open, label }: { side: "left" | "right"; open: boolean; la
           </>
         )}
         {/* Half of the badge; the other half is on the other door */}
-        <div className="absolute top-1/2 aspect-[756/990] w-[clamp(170px,24vw,240px)]" style={{ [seam]: 0, transform: `translate(${left ? "50%" : "-50%"}, -50%)` }}>
+        <div className="absolute top-1/2 aspect-[756/1002] w-[clamp(140px,19vw,190px)]" style={{ [seam]: 0, transform: `translate(${left ? "50%" : "-50%"}, -50%)` }}>
           <Badge label={label} />
         </div>
         {/* Light falls off as the cover turns */}
